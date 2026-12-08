@@ -14,6 +14,7 @@ body[data-page="1"] .index-host--cover {
 }
 
 .index-host--above {
+  padding-top: var(--rail-pad);
   padding-left: clamp(6px, 0.6vw, 10px);
   padding-right: clamp(16px, 2vw, 32px);
 }

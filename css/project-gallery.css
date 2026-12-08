@@ -24,6 +24,17 @@ body[data-page="2"][data-project="thesis-draft"] .project-text {
   width: 100%;
 }
 
+.project-gallery__media {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* never taller than the screen */
+  max-height: 100vh;
+  object-fit: contain;
+  vertical-align: middle;
+  content-visibility: auto;
+}
+
 .project-description {
   position: absolute;
   right: var(--index-pad-right);

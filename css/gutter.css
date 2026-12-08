@@ -216,3 +216,17 @@ body[data-page="2"] .book-gutter.is-project-sync .gutter-item:hover {
 .gutter-host--above .gutter-contacts {
   transform: rotate(-16deg) scale(0.9);
 }
+
+/* Right rail images switched off for now: delete this block to bring them back.
+   Only the contacts stay, at the top right. */
+.gutter-host--above .gutter-media {
+  display: none;
+}
+
+.gutter-host--above .book-gutter {
+  padding-top: calc(var(--rail-pad) + 1.5rem);
+}
+
+.gutter-host--above .book-gutter.is-project-sync .gutter-contacts {
+  opacity: 1;
+}
