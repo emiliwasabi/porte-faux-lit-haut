@@ -26,10 +26,22 @@
     }
   ],
   "indexLegend": [
-    { "letter": "A", "text": "Web" },
-    { "letter": "B", "text": "Print" },
-    { "letter": "C", "text": "Type" },
-    { "letter": "D", "text": "Motion" }
+    {
+      "letter": "A",
+      "text": "Web"
+    },
+    {
+      "letter": "B",
+      "text": "Print"
+    },
+    {
+      "letter": "C",
+      "text": "Type"
+    },
+    {
+      "letter": "D",
+      "text": "Motion"
+    }
   ],
   "projects": [
     {
@@ -42,11 +54,11 @@
       "indent": 0,
       "folder": "assets/projects/awiar",
       "images": [
-        "awiar1.jpg",
-        "awiar2.jpg",
-        "awiar3.jpg",
-        "awiar4.jpg",
-        "awiar5.jpg"
+        "/assets/projects/awiar/awiar1.jpg",
+        "/assets/projects/awiar/awiar2.jpg",
+        "/assets/projects/awiar/awiar3.jpg",
+        "/assets/projects/awiar/awiar4.jpg",
+        "/assets/projects/awiar/awiar5.jpg"
       ]
     },
     {
@@ -59,14 +71,14 @@
       "indent": 1,
       "folder": "assets/projects/kunstmuseum",
       "images": [
-        "km6.jpg",
-        "km0.mp4",
-        "km1.jpg",
-        "km2.jpg",
-        "km3.jpg",
-        "km7.mp4",
-        "km4.jpg",
-        "km5.jpg"
+        "/assets/projects/kunstmuseum/km6.jpg",
+        "/assets/projects/kunstmuseum/km0.mp4",
+        "/assets/projects/kunstmuseum/km1.jpg",
+        "/assets/projects/kunstmuseum/km2.jpg",
+        "/assets/projects/kunstmuseum/km3.jpg",
+        "/assets/projects/kunstmuseum/km7.mp4",
+        "/assets/projects/kunstmuseum/km4.jpg",
+        "/assets/projects/kunstmuseum/km5.jpg"
       ]
     },
     {
@@ -79,10 +91,10 @@
       "indent": 2,
       "folder": "assets/projects/prettylucky",
       "images": [
-        "prettylucky1.jpeg",
-        "prettylucky2.jpeg",
-        "prettylucky3.jpeg",
-        "prettylucky4.jpg"
+        "/assets/projects/prettylucky/prettylucky1.jpeg",
+        "/assets/projects/prettylucky/prettylucky2.jpeg",
+        "/assets/projects/prettylucky/prettylucky3.jpeg",
+        "/assets/projects/prettylucky/prettylucky4.jpg"
       ]
     },
     {
@@ -95,13 +107,13 @@
       "indent": 0,
       "folder": "assets/projects/librarynth",
       "images": [
-        "librarynth5.jpeg",
-        "librarynth7.mp4",
-        "librarynth4.png",
-        "librarynth6.mp4",
-        "librarynth1.jpeg",
-        "librarynth2.jpg",
-        "librarynth3.png"
+        "/assets/projects/librarynth/librarynth5.jpeg",
+        "/assets/projects/librarynth/librarynth7.mp4",
+        "/assets/projects/librarynth/librarynth4.png",
+        "/assets/projects/librarynth/librarynth6.mp4",
+        "/assets/projects/librarynth/librarynth1.jpeg",
+        "/assets/projects/librarynth/librarynth2.jpg",
+        "/assets/projects/librarynth/librarynth3.png"
       ]
     },
     {
@@ -114,11 +126,11 @@
       "indent": 1,
       "folder": "assets/projects/lottof",
       "images": [
-        "lottof1.jpg",
-        "lottof2.jpg",
-        "lottof3.jpg",
-        "lottof4.jpeg",
-        "lottof5.jpeg"
+        "/assets/projects/lottof/lottof1.jpg",
+        "/assets/projects/lottof/lottof2.jpg",
+        "/assets/projects/lottof/lottof3.jpg",
+        "/assets/projects/lottof/lottof4.jpeg",
+        "/assets/projects/lottof/lottof5.jpeg"
       ]
     },
     {
@@ -131,11 +143,11 @@
       "indent": 0,
       "folder": "assets/projects/athleteA",
       "images": [
-        "athleteA2.jpg",
-        "athleteA3.jpg",
-        "athleteA4.jpg",
-        "athleteA5.jpg",
-        "athleteA6.jpg"
+        "/assets/projects/athleteA/athleteA2.jpg",
+        "/assets/projects/athleteA/athleteA3.jpg",
+        "/assets/projects/athleteA/athleteA4.jpg",
+        "/assets/projects/athleteA/athleteA5.jpg",
+        "/assets/projects/athleteA/athleteA6.jpg"
       ]
     },
     {
@@ -148,9 +160,9 @@
       "indent": 2,
       "folder": "assets/projects/fallworkshop",
       "images": [
-        "main23.jpg",
-        "fallworkshop7.jpg",
-        "fallworkshopvertical.mp4"
+        "/assets/projects/fallworkshop/main23.jpg",
+        "/assets/projects/fallworkshop/fallworkshop7.jpg",
+        "/assets/projects/fallworkshop/fallworkshopvertical.mp4"
       ]
     },
     {
@@ -158,16 +170,16 @@
       "slug": "the-last-parcel",
       "title": "The Lasting Parcel",
       "order": 4,
-      "description": "An interactive map showing past and future newsletters of the SDG environment objectives. Made with Livia Schmid, Amélie Bertholet, Maude Bally.",
+      "description": "An interactive map showing past and future newsletters of the SDG environment objectives.",
       "practice": "web",
       "indent": 1,
       "folder": "assets/projects/fermented",
       "images": [
-        "mockupfermented1.jpeg",
-        "fermentedweb6.mp4",
-        "mockupfermented2.jpeg",
-        "fermentedweb3.png",
-        "fermentedweb5.png"
+        "/assets/projects/fermented/mockupfermented1.jpeg",
+        "/assets/projects/fermented/fermentedweb6.mp4",
+        "/assets/projects/fermented/mockupfermented2.jpeg",
+        "/assets/projects/fermented/fermentedweb3.png",
+        "/assets/projects/fermented/fermentedweb5.png"
       ]
     },
     {
@@ -180,11 +192,11 @@
       "indent": 1,
       "folder": "assets/projects/modular",
       "images": [
-        "modular1.png",
-        "modular2.mp4",
-        "modular3.mp4",
-        "modular4.mp4",
-        "modular5.mp4"
+        "/assets/projects/modular/modular1.png",
+        "/assets/projects/modular/modular2.mp4",
+        "/assets/projects/modular/modular3.mp4",
+        "/assets/projects/modular/modular4.mp4",
+        "/assets/projects/modular/modular5.mp4"
       ]
     },
     {
@@ -197,11 +209,11 @@
       "indent": 2,
       "folder": "assets/projects/pepite",
       "images": [
-        "pepite3-topaz.jpeg",
-        "pepite5.mp4",
-        "pepite8.jpg",
-        "pepite9.jpg",
-        "pepite10.jpg"
+        "/assets/projects/pepite/pepite3-topaz.jpeg",
+        "/assets/projects/pepite/pepite5.mp4",
+        "/assets/projects/pepite/pepite8.jpg",
+        "/assets/projects/pepite/pepite9.jpg",
+        "/assets/projects/pepite/pepite10.jpg"
       ]
     },
     {
@@ -214,11 +226,11 @@
       "indent": 2,
       "folder": "assets/projects/pinkpanther",
       "images": [
-        "pinkpanther8.jpg",
-        "pinkpanther12.jpg",
-        "pinkpanther13.jpg",
-        "pinkpanther16.jpg",
-        "pinkpanther17.jpg"
+        "/assets/projects/pinkpanther/pinkpanther8.jpg",
+        "/assets/projects/pinkpanther/pinkpanther12.jpg",
+        "/assets/projects/pinkpanther/pinkpanther13.jpg",
+        "/assets/projects/pinkpanther/pinkpanther16.jpg",
+        "/assets/projects/pinkpanther/pinkpanther17.jpg"
       ]
     },
     {
@@ -244,10 +256,10 @@
       "indent": 2,
       "folder": "assets/projects/seaside",
       "images": [
-        "seaside1.png",
-        "seasidesneakpik4.mp4",
-        "seasidesneakpik5.mp4",
-        "seasidesneakpik6.mp4"
+        "/assets/projects/seaside/seaside1.png",
+        "/assets/projects/seaside/seasidesneakpik4.mp4",
+        "/assets/projects/seaside/seasidesneakpik5.mp4",
+        "/assets/projects/seaside/seasidesneakpik6.mp4"
       ]
     },
     {
@@ -260,11 +272,11 @@
       "indent": 2,
       "folder": "assets/projects/silversteel",
       "images": [
-        "silversteel1.jpg",
-        "silversteel6.jpg",
-        "silversteel8.jpg",
-        "silversteel10.jpg",
-        "silversteel11.jpg"
+        "/assets/projects/silversteel/silversteel1.jpg",
+        "/assets/projects/silversteel/silversteel6.jpg",
+        "/assets/projects/silversteel/silversteel8.jpg",
+        "/assets/projects/silversteel/silversteel10.jpg",
+        "/assets/projects/silversteel/silversteel11.jpg"
       ]
     }
   ]

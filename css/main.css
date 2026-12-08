@@ -1,11 +1,11 @@
 /* tokens → layout → content → chrome */
-@import "./base.css?v=9";
-@import "./book.css?v=9";
-@import "./cover.css?v=9";
-@import "./index.css?v=9";
-@import "./gutter.css?v=9";
-@import "./project-gallery.css?v=9";
-@import "./about.css?v=9";
-@import "./jaquette.css?v=9";
-@import "./responsive.css?v=9";
-@import "./mobile.css?v=9";
+@import "./base.css?v=10";
+@import "./book.css?v=10";
+@import "./cover.css?v=10";
+@import "./index.css?v=10";
+@import "./gutter.css?v=10";
+@import "./project-gallery.css?v=10";
+@import "./about.css?v=10";
+@import "./jaquette.css?v=10";
+@import "./responsive.css?v=10";
+@import "./mobile.css?v=10";

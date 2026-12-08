@@ -18,6 +18,9 @@
     const mobileExperience = document.querySelector('.mobile-experience');
     const mobileProjectsHost = document.querySelector('.mobile-projects');
 
+    // Description sits under the index list, in the same column
+    document.querySelector('.index-sheet')?.append(projectDescription);
+
     let projects = [];
     let activeSlug = null;
     let galleryObserver = null;

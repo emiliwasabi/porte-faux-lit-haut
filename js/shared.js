@@ -95,6 +95,8 @@
   };
 
   window.projectImageSrc = (project, filename) => {
+    // Full paths come from the CMS ("/assets/projects/x/y.jpg"); bare names from older entries
+    if (filename.startsWith("/")) return `.${filename}`;
     const folder = project.folder || `assets/projects/${project.slug}`;
     return `./${folder}/${filename}`;
   };

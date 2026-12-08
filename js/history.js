@@ -29,7 +29,7 @@
   function record(project) {
     if (!project?.slug) return;
     const entry = {
-      id: project.id,
+      id: project.id || project.slug,
       slug: project.slug,
       title: project.title,
       practice: project.practice,
