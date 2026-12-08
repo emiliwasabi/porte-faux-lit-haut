@@ -15,8 +15,8 @@ body[data-page="1"] .index-host--cover {
 
 .index-host--above {
   padding-top: var(--rail-pad);
-  padding-left: clamp(6px, 0.6vw, 10px);
-  padding-right: clamp(16px, 2vw, 32px);
+  padding-left: clamp(10px, 1.2vw, 18px);
+  padding-right: var(--rail-pad);
 }
 
 /* Index: left-aligned, flush against the cover column's right edge */

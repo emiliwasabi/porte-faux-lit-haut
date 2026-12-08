@@ -36,20 +36,22 @@ body[data-page="2"][data-project="thesis-draft"] .project-text {
 }
 
 .project-description {
-  position: absolute;
-  right: var(--index-pad-right);
-  bottom: var(--index-pad-bottom);
+  /* same slant and size as "graphic design & development" on the cover,
+     tucked into the bottom-right corner of the screen */
+  position: fixed;
+  right: var(--page-pad);
+  bottom: var(--page-pad);
   z-index: 5;
-  width: min(22ch, calc(100% - var(--index-pad-left) - var(--index-pad-right)));
+  width: 24ch;
   margin: 0;
   color: var(--ink);
   font-family: "IS Plasma Regular", sans-serif;
-  font-size: var(--index-size);
-  line-height: 1.18;
+  font-size: var(--text-size);
+  line-height: 1.15;
   text-align: center;
   text-wrap: balance;
-  transform: rotate(-16deg);
-  transform-origin: left center;
+  transform: rotate(var(--slant));
+  transform-origin: left bottom;
   pointer-events: none;
 }
 

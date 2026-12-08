@@ -153,8 +153,8 @@ body[data-page="3"] .spread-under .index-host--under {
   position: relative;
   z-index: 3;
   display: grid;
-  /* gallery | text (index, description, about) | thumbnail rail */
-  grid-template-columns: var(--gallery-w) minmax(0, 1fr) var(--rail-width);
+  /* gallery | index, as wide as its longest title, touching the right edge */
+  grid-template-columns: minmax(0, 1fr) max-content;
   width: 100vw;
   height: 100vh;
 }
@@ -180,7 +180,16 @@ body[data-page="3"] .spread-under .index-host--under {
   position: relative;
 }
 
-.book-column--right .layer-scroll--index,
+.book-column--right .layer-scroll--index {
+  position: relative;
+  transition: opacity var(--motion-soft);
+}
+
+/* About keeps its previous width */
+body[data-page="3"] .book-columns {
+  grid-template-columns: var(--gallery-w) minmax(0, 1fr);
+}
+
 .book-column--right .layer-scroll--about {
   position: absolute;
   inset: 0;
@@ -231,4 +240,9 @@ body[data-page="1"] {
 body[data-page="2"],
 body[data-page="3"] {
   background: var(--paper-under);
+}
+
+/* Contacts + right rail removed for now (spread pages) */
+.book-column--gutter {
+  display: none;
 }

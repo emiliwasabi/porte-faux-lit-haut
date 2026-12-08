@@ -30,7 +30,7 @@
 }
 
 .right-column.contacts {
-  transform: rotate(-16deg);
+  transform: rotate(var(--slant));
   transform-origin: left center;
 }
 
