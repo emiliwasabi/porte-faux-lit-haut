@@ -24,6 +24,26 @@ body[data-page="2"][data-project="thesis-draft"] .project-text {
   width: 100%;
 }
 
+/* Index hover preview: one large image on the left */
+.project-gallery--preview {
+  height: 100vh;
+  justify-content: center;
+  padding: clamp(24px, 5vw, 72px);
+  pointer-events: none;
+}
+
+.project-gallery--preview .project-gallery__media {
+  max-height: calc(100vh - 2 * clamp(24px, 5vw, 72px));
+  object-fit: contain;
+  cursor: default;
+  animation: preview-in var(--motion-soft) both;
+}
+
+@keyframes preview-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 .project-gallery__media {
   display: block;
   width: 100%;
@@ -208,7 +228,7 @@ body[data-page="2"][data-project="thesis-draft"] .project-text {
 
 .project-text__reference-panel {
   position: fixed;
-  left: calc(50vw + var(--gutter-width) / 2 + 3rem);
+  left: calc(100vw - var(--rail-width) - var(--text-col) + 2rem);
   right: auto;
   bottom: clamp(1rem, 2.2vw, 2.2rem);
   z-index: 40;

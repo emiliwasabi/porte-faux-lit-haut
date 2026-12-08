@@ -169,10 +169,16 @@
       return copy;
     }
 
+    function onCover() {
+      return document.body.dataset.page === '1';
+    }
+
     function gutterPartitionIndex() {
       const indexProjects = projects.filter((project) => project.active !== false);
       const items = [];
-      for (const project of shuffleArray(indexProjects)) {
+      // Cover: a shuffled decorative column. Spread: one thumbnail per project, in index order.
+      const ordered = onCover() ? shuffleArray(indexProjects) : indexProjects;
+      for (const project of ordered) {
         const files = project.images || [];
         if (!files.length) continue;
         items.push({ project, filename: files[0], imageIndex: 0 });
@@ -182,9 +188,13 @@
     }
 
     function gutterPartitionOne(project) {
+      // Rail: this project's images, then the contacts, then the other projects to jump to.
       const files = project.images || [];
-      const items = files.map((filename, imageIndex) => ({ project, filename, imageIndex }));
-      return { top: items.slice(0, GUTTER_TOP), bottom: items.slice(GUTTER_TOP) };
+      const top = files.map((filename, imageIndex) => ({ project, filename, imageIndex }));
+      const bottom = projects
+        .filter((other) => other.active !== false && other.slug !== project.slug && other.images?.length)
+        .map((other) => ({ project: other, filename: other.images[0], imageIndex: -1, other: true }));
+      return { top, bottom };
     }
 
     function repeatToFill(items, min) {
@@ -220,9 +230,10 @@
 
     function gutterFigure(item, eager) {
       const fig = document.createElement('figure');
-      fig.className = 'gutter-item';
+      fig.className = item.other ? 'gutter-item gutter-item--other' : 'gutter-item';
       fig.dataset.imageIndex = String(item.imageIndex);
       fig.dataset.slug = item.project.slug;
+      fig.title = item.project.title;
       appendMedia(fig, item.project, item.filename, 'gutter-img', {
         eager,
         sizes: 'var(--gutter-width)',
@@ -257,7 +268,7 @@
       activeSlug = slug;
       const isThesis = slug === 'thesis-draft';
       const partition = isThesis ? gutterPartitionIndex() : slug ? gutterPartitionOne(bySlug(slug)) : gutterPartitionIndex();
-      const part = fillGutter(partition, true);
+      const part = onCover() ? fillGutter(partition, true) : partition;
       const eager = slug && !isThesis ? 2 : 1;
       renderGutterGroup(top, part.top, eager);
       renderGutterGroup(bottom, part.bottom, Math.max(0, eager - part.top.length));
@@ -385,6 +396,39 @@
       syncProjectState();
     }
 
+    function showIndexPreview(slug) {
+      if (!galleryHost || activeSlug || document.body.dataset.page !== '2') return;
+      const project = bySlug(slug);
+      const filename = project?.images?.[0];
+      if (!filename) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'project-gallery project-gallery--preview';
+      const fig = document.createElement('figure');
+      fig.className = 'project-gallery__item';
+      appendMedia(fig, project, filename, 'project-gallery__media', { eager: true, high: true });
+      wrap.append(fig);
+      galleryHost.replaceChildren(wrap);
+      galleryHost.hidden = false;
+    }
+
+    function clearIndexPreview() {
+      if (activeSlug || !galleryHost) return;
+      galleryHost.replaceChildren();
+      galleryHost.hidden = true;
+    }
+
+    document.addEventListener('pointerover', (event) => {
+      if (!(event.target instanceof Element)) return;
+      const entry = event.target.closest('a.index-entry, .gutter-item');
+      if (entry) showIndexPreview(entry.id || entry.dataset.slug);
+    });
+    document.addEventListener('pointerout', (event) => {
+      if (!(event.target instanceof Element)) return;
+      const from = event.target.closest('a.index-entry, .gutter-item');
+      const to = event.relatedTarget instanceof Element ? event.relatedTarget.closest('a.index-entry, .gutter-item') : null;
+      if (from && !to) clearIndexPreview();
+    });
+
     galleryHost?.addEventListener('click', (event) => {
       const media = event.target.closest('.project-gallery__media');
       if (!media || !activeSlug) return;
@@ -426,7 +470,7 @@
       e.preventDefault();
       e.stopPropagation();
 
-      if (activeSlug) {
+      if (activeSlug && item.dataset.slug === activeSlug) {
         scrollToGalleryImage(Number(item.dataset.imageIndex));
         return;
       }
@@ -442,7 +486,7 @@
       if (p === 3) {
         activeSlug = null;
         renderGutter(null);
-      } else if (p === 2 && !activeSlug) renderGutter(null);
+      } else if ((p === 2 || p === 1) && !activeSlug) renderGutter(null);
       syncProjectState();
     });
 

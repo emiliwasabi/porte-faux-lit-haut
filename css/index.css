@@ -8,11 +8,14 @@
   pointer-events: none;
 }
 
-body[data-page="2"] .index-host--above,
-body[data-page="3"] .index-host--above,
 body[data-page="1"] .index-host--cover {
   --index-pad-right-active: calc(var(--jaquette-peek) + clamp(0.75rem, 1.5vw, 1.25rem));
   padding-right: max(var(--index-pad-right), var(--index-pad-right-active));
+}
+
+.index-host--above {
+  padding-left: clamp(16px, 2vw, 32px);
+  padding-right: clamp(16px, 2vw, 32px);
 }
 
 body[data-page="2"] a.index-entry {
@@ -88,8 +91,8 @@ a.index-entry.is-active:hover {
 
 .index-legend-host {
   position: fixed;
-  left: calc(50vw + var(--gutter-width) / 2);
-  right: var(--jaquette-peek);
+  left: calc(100vw - var(--rail-width) - var(--text-col));
+  right: var(--rail-width);
   bottom: clamp(1rem, 2.5vh, 1.75rem);
   z-index: 4;
   text-align: center;

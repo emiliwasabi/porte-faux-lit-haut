@@ -187,3 +187,32 @@ video.gutter-img {
     transition: none;
   }
 }
+
+/* Right-hand thumbnail rail (spread pages) */
+.gutter-host--above .book-gutter {
+  padding: var(--rail-pad) var(--rail-pad) clamp(2rem, 6vh, 4rem);
+  gap: clamp(1.2rem, 3vh, 2rem);
+}
+
+.gutter-host--above .book-gutter.is-project-sync {
+  min-height: 0;
+  justify-content: flex-start;
+}
+
+.gutter-host--above .book-gutter.is-project-sync .gutter-media--top,
+.gutter-host--above .book-gutter.is-project-sync .gutter-media--bottom {
+  flex: none;
+}
+
+.book-gutter .gutter-item--other {
+  opacity: 0.3;
+}
+
+body[data-page="2"] .book-gutter .gutter-item--other:hover,
+body[data-page="2"] .book-gutter.is-project-sync .gutter-item:hover {
+  opacity: 1;
+}
+
+.gutter-host--above .gutter-contacts {
+  transform: rotate(-16deg) scale(0.9);
+}

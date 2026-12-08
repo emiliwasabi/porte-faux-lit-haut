@@ -225,6 +225,7 @@
       "id": "thesis-draft",
       "slug": "thesis-draft",
       "title": "Webbed Gardens",
+      "active": false,
       "order": 7,
       "description": "A draft of my Master Thesis on Digital Gardening.",
       "practice": "web",

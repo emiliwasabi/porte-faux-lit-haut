@@ -86,6 +86,10 @@ body[data-page="3"] .book-layer--spread {
   z-index: 3;
 }
 
+.book-layer--cover .gutter-host--cover {
+  opacity: var(--cover-column-opacity);
+}
+
 .book-layer--spread .spread-under {
   position: absolute;
   inset: 0;
@@ -149,12 +153,22 @@ body[data-page="3"] .spread-under .index-host--under {
   position: relative;
   z-index: 3;
   display: grid;
-  grid-template-columns:
-    calc(50vw - var(--gutter-width) / 2)
-    var(--gutter-width)
-    calc(50vw - var(--gutter-width) / 2);
+  /* gallery | text (index, description, about) | thumbnail rail */
+  grid-template-columns: minmax(0, 1fr) var(--text-col) var(--rail-width);
   width: 100vw;
   height: 100vh;
+}
+
+.book-column--left {
+  order: 1;
+}
+
+.book-column--right {
+  order: 2;
+}
+
+.book-column--gutter {
+  order: 3;
 }
 
 .book-column {
