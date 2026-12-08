@@ -306,7 +306,13 @@
       "practice": "web",
       "indent": 0,
       "folder": "assets/projects/celience",
-      "images": []
+      "images": [
+        "/assets/projects/celience/Composition-1_2.mp4",
+        "/assets/projects/celience/IMG_8317.jpg",
+        "/assets/projects/celience/Composition-1_3.mp4",
+        "/assets/projects/celience/f2ec6d9a-182e-4818-9879-e841ce86ca07.jpg",
+        "/assets/projects/celience/Composition-1_4.mp4"
+      ]
     }
   ]
 }
