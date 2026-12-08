@@ -59,8 +59,7 @@
         "/assets/projects/awiar/awiar_3.jpg",
         "/assets/projects/awiar/awiar_4.jpg"
       ],
-      "order": 6,
-      "cropImages": false
+      "order": 6
     },
     {
       "id": "kunstmuseum",
@@ -185,10 +184,11 @@
       "indent": 1,
       "folder": "assets/projects/modular",
       "images": [
-        "/assets/projects/modular/modular5.mp4",
-        "/assets/projects/modular/modular2.mp4",
-        "/assets/projects/modular/modular3.mp4",
-        "/assets/projects/modular/modular4.mp4"
+        "/assets/projects/modular/TRWK_EmilieMuller_Branding_211125.mp4",
+        "/assets/projects/modular/1.mp4",
+        "/assets/projects/modular/2.mp4",
+        "/assets/projects/modular/3.mp4",
+        "/assets/projects/modular/bill1-2.mp4"
       ],
       "order": 2
     },
