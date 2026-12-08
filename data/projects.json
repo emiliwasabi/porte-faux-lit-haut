@@ -59,7 +59,30 @@
         "/assets/projects/awiar/awiar_3.jpg",
         "/assets/projects/awiar/awiar_4.jpg"
       ],
-      "order": 2
+      "order": 2,
+      "media": {
+        "/assets/projects/awiar/awiar_1.mp4": {
+          "poster": "/assets/projects/awiar/awiar_1.poster.jpg",
+          "audio": false,
+          "w": 1920,
+          "h": 1280
+        },
+        "/assets/projects/awiar/awiar_2.jpg": {
+          "small": "/assets/projects/awiar/awiar_2@1400.jpg",
+          "w": 2800,
+          "h": 1866
+        },
+        "/assets/projects/awiar/awiar_3.jpg": {
+          "small": "/assets/projects/awiar/awiar_3@1400.jpg",
+          "w": 2800,
+          "h": 1866
+        },
+        "/assets/projects/awiar/awiar_4.jpg": {
+          "small": "/assets/projects/awiar/awiar_4@1400.jpg",
+          "w": 2800,
+          "h": 1866
+        }
+      }
     },
     {
       "id": "kunstmuseum",
@@ -75,7 +98,30 @@
         "/assets/projects/kunstmuseum/km7.mp4",
         "/assets/projects/kunstmuseum/km2.jpg",
         "/assets/projects/kunstmuseum/km3.jpg"
-      ]
+      ],
+      "media": {
+        "/assets/projects/kunstmuseum/km1.jpg": {
+          "small": "/assets/projects/kunstmuseum/km1@1400.jpg",
+          "w": 1800,
+          "h": 1350
+        },
+        "/assets/projects/kunstmuseum/km7.mp4": {
+          "poster": "/assets/projects/kunstmuseum/km7.poster.jpg",
+          "audio": false,
+          "w": 1920,
+          "h": 1080
+        },
+        "/assets/projects/kunstmuseum/km2.jpg": {
+          "small": "/assets/projects/kunstmuseum/km2@1400.jpg",
+          "w": 1800,
+          "h": 1350
+        },
+        "/assets/projects/kunstmuseum/km3.jpg": {
+          "small": "/assets/projects/kunstmuseum/km3@1400.jpg",
+          "w": 1800,
+          "h": 1350
+        }
+      }
     },
     {
       "id": "prettylucky",
@@ -88,11 +134,33 @@
       "folder": "assets/projects/prettylucky",
       "images": [
         "/assets/projects/prettylucky/prettylucky4.jpg",
-        "/assets/projects/prettylucky/prettylucky2.jpeg",
-        "/assets/projects/prettylucky/prettylucky3.jpeg",
-        "/assets/projects/prettylucky/prettylucky1.jpeg"
+        "/assets/projects/prettylucky/prettylucky2.jpg",
+        "/assets/projects/prettylucky/prettylucky3.jpg",
+        "/assets/projects/prettylucky/prettylucky1.jpg"
       ],
-      "order": 12
+      "order": 12,
+      "media": {
+        "/assets/projects/prettylucky/prettylucky4.jpg": {
+          "small": "/assets/projects/prettylucky/prettylucky4@1400.jpg",
+          "w": 1800,
+          "h": 1800
+        },
+        "/assets/projects/prettylucky/prettylucky2.jpg": {
+          "small": "/assets/projects/prettylucky/prettylucky2@1400.jpg",
+          "w": 1350,
+          "h": 1800
+        },
+        "/assets/projects/prettylucky/prettylucky3.jpg": {
+          "small": "/assets/projects/prettylucky/prettylucky3@1400.jpg",
+          "w": 1350,
+          "h": 1800
+        },
+        "/assets/projects/prettylucky/prettylucky1.jpg": {
+          "small": "/assets/projects/prettylucky/prettylucky1@1400.jpg",
+          "w": 1800,
+          "h": 1800
+        }
+      }
     },
     {
       "id": "librarynth",
@@ -104,10 +172,28 @@
       "indent": 0,
       "folder": "assets/projects/librarynth",
       "images": [
-        "/assets/projects/librarynth/librarynth5.jpeg",
+        "/assets/projects/librarynth/librarynth5.jpg",
         "/assets/projects/librarynth/librarynth7.mp4",
         "/assets/projects/librarynth/librarynth4.png"
-      ]
+      ],
+      "media": {
+        "/assets/projects/librarynth/librarynth5.jpg": {
+          "small": "/assets/projects/librarynth/librarynth5@1400.jpg",
+          "w": 1800,
+          "h": 1012
+        },
+        "/assets/projects/librarynth/librarynth7.mp4": {
+          "poster": "/assets/projects/librarynth/librarynth7.poster.jpg",
+          "audio": false,
+          "w": 1920,
+          "h": 1080
+        },
+        "/assets/projects/librarynth/librarynth4.png": {
+          "small": "/assets/projects/librarynth/librarynth4@1400.png",
+          "w": 1800,
+          "h": 1125
+        }
+      }
     },
     {
       "id": "lottof",
@@ -122,10 +208,37 @@
         "/assets/projects/lottof/lottof1.jpg",
         "/assets/projects/lottof/lottof2.jpg",
         "/assets/projects/lottof/lottof3.jpg",
-        "/assets/projects/lottof/lottof4.jpeg",
-        "/assets/projects/lottof/lottof5.jpeg"
+        "/assets/projects/lottof/lottof4.jpg",
+        "/assets/projects/lottof/lottof5.jpg"
       ],
-      "order": 13
+      "order": 13,
+      "media": {
+        "/assets/projects/lottof/lottof1.jpg": {
+          "small": "/assets/projects/lottof/lottof1@1400.jpg",
+          "w": 1439,
+          "h": 1800
+        },
+        "/assets/projects/lottof/lottof2.jpg": {
+          "small": "/assets/projects/lottof/lottof2@1400.jpg",
+          "w": 1440,
+          "h": 1800
+        },
+        "/assets/projects/lottof/lottof3.jpg": {
+          "small": "/assets/projects/lottof/lottof3@1400.jpg",
+          "w": 1440,
+          "h": 1800
+        },
+        "/assets/projects/lottof/lottof4.jpg": {
+          "small": "/assets/projects/lottof/lottof4@1400.jpg",
+          "w": 1350,
+          "h": 1800
+        },
+        "/assets/projects/lottof/lottof5.jpg": {
+          "small": "/assets/projects/lottof/lottof5@1400.jpg",
+          "w": 1350,
+          "h": 1800
+        }
+      }
     },
     {
       "id": "athlete-a",
@@ -143,7 +256,34 @@
         "/assets/projects/athleteA/athleteA6.jpg",
         "/assets/projects/athleteA/athleteA2.jpg"
       ],
-      "order": 14
+      "order": 14,
+      "media": {
+        "/assets/projects/athleteA/athleteA5.jpg": {
+          "small": "/assets/projects/athleteA/athleteA5@1400.jpg",
+          "w": 1800,
+          "h": 1439
+        },
+        "/assets/projects/athleteA/athleteA4.jpg": {
+          "small": "/assets/projects/athleteA/athleteA4@1400.jpg",
+          "w": 1800,
+          "h": 1439
+        },
+        "/assets/projects/athleteA/athleteA3.jpg": {
+          "small": "/assets/projects/athleteA/athleteA3@1400.jpg",
+          "w": 1800,
+          "h": 1439
+        },
+        "/assets/projects/athleteA/athleteA6.jpg": {
+          "small": "/assets/projects/athleteA/athleteA6@1400.jpg",
+          "w": 1800,
+          "h": 1439
+        },
+        "/assets/projects/athleteA/athleteA2.jpg": {
+          "small": "/assets/projects/athleteA/athleteA2@1400.jpg",
+          "w": 1800,
+          "h": 1439
+        }
+      }
     },
     {
       "id": "fall-workshop",
@@ -159,7 +299,31 @@
         "/assets/projects/fallworkshop/fallworkshopvertical1.mp4",
         "/assets/projects/fallworkshop/fallworkshop7.jpg",
         "/assets/projects/fallworkshop/fallworkshop_1.mp4"
-      ]
+      ],
+      "media": {
+        "/assets/projects/fallworkshop/main23.jpg": {
+          "small": "/assets/projects/fallworkshop/main23@1400.jpg",
+          "w": 1800,
+          "h": 1125
+        },
+        "/assets/projects/fallworkshop/fallworkshopvertical1.mp4": {
+          "poster": "/assets/projects/fallworkshop/fallworkshopvertical1.poster.jpg",
+          "audio": true,
+          "w": 1280,
+          "h": 720
+        },
+        "/assets/projects/fallworkshop/fallworkshop7.jpg": {
+          "small": "/assets/projects/fallworkshop/fallworkshop7@1400.jpg",
+          "w": 1800,
+          "h": 1119
+        },
+        "/assets/projects/fallworkshop/fallworkshop_1.mp4": {
+          "poster": "/assets/projects/fallworkshop/fallworkshop_1.poster.jpg",
+          "audio": true,
+          "w": 1920,
+          "h": 1080
+        }
+      }
     },
     {
       "id": "the-last-parcel",
@@ -171,10 +335,22 @@
       "indent": 1,
       "folder": "assets/projects/fermented",
       "images": [
-        "/assets/projects/fermented/mockupfermented1.jpeg",
-        "/assets/projects/fermented/mockupfermented2.jpeg"
+        "/assets/projects/fermented/mockupfermented1.jpg",
+        "/assets/projects/fermented/mockupfermented2.jpg"
       ],
-      "active": true
+      "active": false,
+      "media": {
+        "/assets/projects/fermented/mockupfermented1.jpg": {
+          "small": "/assets/projects/fermented/mockupfermented1@1400.jpg",
+          "w": 1800,
+          "h": 1350
+        },
+        "/assets/projects/fermented/mockupfermented2.jpg": {
+          "small": "/assets/projects/fermented/mockupfermented2@1400.jpg",
+          "w": 1800,
+          "h": 1350
+        }
+      }
     },
     {
       "id": "modular",
@@ -196,6 +372,38 @@
       "focus": {
         "/assets/projects/modular/2.mp4": "13% 96%",
         "/assets/projects/modular/3.mp4": "3% 100%"
+      },
+      "media": {
+        "/assets/projects/modular/TRWK_EmilieMuller_Branding_211125.mp4": {
+          "poster": "/assets/projects/modular/TRWK_EmilieMuller_Branding_211125.poster.jpg",
+          "audio": true,
+          "w": 1920,
+          "h": 1080
+        },
+        "/assets/projects/modular/1.mp4": {
+          "poster": "/assets/projects/modular/1.poster.jpg",
+          "audio": true,
+          "w": 1080,
+          "h": 1080
+        },
+        "/assets/projects/modular/2.mp4": {
+          "poster": "/assets/projects/modular/2.poster.jpg",
+          "audio": true,
+          "w": 1080,
+          "h": 1080
+        },
+        "/assets/projects/modular/3.mp4": {
+          "poster": "/assets/projects/modular/3.poster.jpg",
+          "audio": true,
+          "w": 1080,
+          "h": 1080
+        },
+        "/assets/projects/modular/bill1-2.mp4": {
+          "poster": "/assets/projects/modular/bill1-2.poster.jpg",
+          "audio": true,
+          "w": 1440,
+          "h": 1080
+        }
       }
     },
     {
@@ -210,11 +418,39 @@
       "images": [
         "/assets/projects/pepite/pepite5.mp4",
         "/assets/projects/pepite/pepite8.jpg",
-        "/assets/projects/pepite/pepite3-topaz.jpeg",
+        "/assets/projects/pepite/pepite3-topaz.jpg",
         "/assets/projects/pepite/pepite9.jpg",
         "/assets/projects/pepite/pepite10.jpg"
       ],
-      "active": false
+      "active": false,
+      "media": {
+        "/assets/projects/pepite/pepite5.mp4": {
+          "poster": "/assets/projects/pepite/pepite5.poster.jpg",
+          "audio": false,
+          "w": 1280,
+          "h": 720
+        },
+        "/assets/projects/pepite/pepite8.jpg": {
+          "small": "/assets/projects/pepite/pepite8@1400.jpg",
+          "w": 1800,
+          "h": 1350
+        },
+        "/assets/projects/pepite/pepite3-topaz.jpg": {
+          "small": "/assets/projects/pepite/pepite3-topaz@1400.jpg",
+          "w": 1800,
+          "h": 1123
+        },
+        "/assets/projects/pepite/pepite9.jpg": {
+          "small": "/assets/projects/pepite/pepite9@1400.jpg",
+          "w": 1800,
+          "h": 1350
+        },
+        "/assets/projects/pepite/pepite10.jpg": {
+          "small": "/assets/projects/pepite/pepite10@1400.jpg",
+          "w": 1800,
+          "h": 1350
+        }
+      }
     },
     {
       "id": "pink-panther",
@@ -232,7 +468,34 @@
         "/assets/projects/pinkpanther/pinkpanther16.jpg",
         "/assets/projects/pinkpanther/pinkpanther17.jpg"
       ],
-      "order": 15
+      "order": 15,
+      "media": {
+        "/assets/projects/pinkpanther/pinkpanther8.jpg": {
+          "small": "/assets/projects/pinkpanther/pinkpanther8@1400.jpg",
+          "w": 1800,
+          "h": 1289
+        },
+        "/assets/projects/pinkpanther/pinkpanther12.jpg": {
+          "small": "/assets/projects/pinkpanther/pinkpanther12@1400.jpg",
+          "w": 1800,
+          "h": 1288
+        },
+        "/assets/projects/pinkpanther/pinkpanther13.jpg": {
+          "small": "/assets/projects/pinkpanther/pinkpanther13@1400.jpg",
+          "w": 1800,
+          "h": 1289
+        },
+        "/assets/projects/pinkpanther/pinkpanther16.jpg": {
+          "small": "/assets/projects/pinkpanther/pinkpanther16@1400.jpg",
+          "w": 1800,
+          "h": 1284
+        },
+        "/assets/projects/pinkpanther/pinkpanther17.jpg": {
+          "small": "/assets/projects/pinkpanther/pinkpanther17@1400.jpg",
+          "w": 1800,
+          "h": 1305
+        }
+      }
     },
     {
       "id": "thesis-draft",
@@ -261,7 +524,33 @@
         "/assets/projects/seaside/seaside_2.mp4",
         "/assets/projects/seaside/seaside_3.mp4",
         "/assets/projects/seaside/seaside_4.mp4"
-      ]
+      ],
+      "media": {
+        "/assets/projects/seaside/seaside_1.mp4": {
+          "poster": "/assets/projects/seaside/seaside_1.poster.jpg",
+          "audio": true,
+          "w": 1920,
+          "h": 1080
+        },
+        "/assets/projects/seaside/seaside_2.mp4": {
+          "poster": "/assets/projects/seaside/seaside_2.poster.jpg",
+          "audio": true,
+          "w": 1920,
+          "h": 1080
+        },
+        "/assets/projects/seaside/seaside_3.mp4": {
+          "poster": "/assets/projects/seaside/seaside_3.poster.jpg",
+          "audio": true,
+          "w": 1920,
+          "h": 1080
+        },
+        "/assets/projects/seaside/seaside_4.mp4": {
+          "poster": "/assets/projects/seaside/seaside_4.poster.jpg",
+          "audio": false,
+          "w": 1280,
+          "h": 720
+        }
+      }
     },
     {
       "id": "silver-steel",
@@ -279,7 +568,34 @@
         "/assets/projects/silversteel/silversteel10.jpg",
         "/assets/projects/silversteel/silversteel11.jpg"
       ],
-      "order": 16
+      "order": 16,
+      "media": {
+        "/assets/projects/silversteel/silversteel1.jpg": {
+          "small": "/assets/projects/silversteel/silversteel1@1400.jpg",
+          "w": 1800,
+          "h": 1290
+        },
+        "/assets/projects/silversteel/silversteel6.jpg": {
+          "small": "/assets/projects/silversteel/silversteel6@1400.jpg",
+          "w": 1800,
+          "h": 1274
+        },
+        "/assets/projects/silversteel/silversteel8.jpg": {
+          "small": "/assets/projects/silversteel/silversteel8@1400.jpg",
+          "w": 1800,
+          "h": 1276
+        },
+        "/assets/projects/silversteel/silversteel10.jpg": {
+          "small": "/assets/projects/silversteel/silversteel10@1400.jpg",
+          "w": 1800,
+          "h": 1287
+        },
+        "/assets/projects/silversteel/silversteel11.jpg": {
+          "small": "/assets/projects/silversteel/silversteel11@1400.jpg",
+          "w": 1800,
+          "h": 1278
+        }
+      }
     },
     {
       "id": "variance",
@@ -298,7 +614,42 @@
         "/assets/projects/variance/CleanShot-2026-12-08-at-15.15.11.mp4",
         "/assets/projects/variance/variance_02.jpg",
         "/assets/projects/variance/CleanShot-2026-12-08-at-15.16.48.mp4"
-      ]
+      ],
+      "media": {
+        "/assets/projects/variance/variance_01.jpg": {
+          "small": "/assets/projects/variance/variance_01@1400.jpg",
+          "w": 2800,
+          "h": 1866
+        },
+        "/assets/projects/variance/CleanShot-2026-12-08-at-15.13.45.mp4": {
+          "poster": "/assets/projects/variance/CleanShot-2026-12-08-at-15.13.45.poster.jpg",
+          "audio": false,
+          "w": 1920,
+          "h": 1334
+        },
+        "/assets/projects/variance/variance_04.jpg": {
+          "small": "/assets/projects/variance/variance_04@1400.jpg",
+          "w": 2800,
+          "h": 1866
+        },
+        "/assets/projects/variance/CleanShot-2026-12-08-at-15.15.11.mp4": {
+          "poster": "/assets/projects/variance/CleanShot-2026-12-08-at-15.15.11.poster.jpg",
+          "audio": false,
+          "w": 1920,
+          "h": 1334
+        },
+        "/assets/projects/variance/variance_02.jpg": {
+          "small": "/assets/projects/variance/variance_02@1400.jpg",
+          "w": 2800,
+          "h": 1866
+        },
+        "/assets/projects/variance/CleanShot-2026-12-08-at-15.16.48.mp4": {
+          "poster": "/assets/projects/variance/CleanShot-2026-12-08-at-15.16.48.poster.jpg",
+          "audio": false,
+          "w": 1920,
+          "h": 1334
+        }
+      }
     },
     {
       "id": "celience",
@@ -318,6 +669,31 @@
       ],
       "focus": {
         "/assets/projects/celience/f2ec6d9a-182e-4818-9879-e841ce86ca07.jpg": "17% 82%"
+      },
+      "media": {
+        "/assets/projects/celience/Composition-1_2.mp4": {
+          "poster": "/assets/projects/celience/Composition-1_2.poster.jpg",
+          "audio": false,
+          "w": 1920,
+          "h": 1080
+        },
+        "/assets/projects/celience/f2ec6d9a-182e-4818-9879-e841ce86ca07.jpg": {
+          "small": "/assets/projects/celience/f2ec6d9a-182e-4818-9879-e841ce86ca07@1400.jpg",
+          "w": 2048,
+          "h": 1152
+        },
+        "/assets/projects/celience/Composition-1_3.mp4": {
+          "poster": "/assets/projects/celience/Composition-1_3.poster.jpg",
+          "audio": false,
+          "w": 1920,
+          "h": 1080
+        },
+        "/assets/projects/celience/Composition-1_4.mp4": {
+          "poster": "/assets/projects/celience/Composition-1_4.poster.jpg",
+          "audio": false,
+          "w": 1920,
+          "h": 1080
+        }
       }
     }
   ]
