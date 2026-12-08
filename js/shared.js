@@ -77,7 +77,7 @@
   window.getProjectsData = async () => {
     if (projectsCache) return projectsCache;
     if (!projectsPromise) {
-      projectsPromise = fetch("./data/projects.json")
+      projectsPromise = fetch("./data/projects.json", { cache: "no-cache" })
         .then((r) => {
           if (!r.ok) throw new Error(`HTTP ${r.status}`);
           return r.json();

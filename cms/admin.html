@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio CMS</title>
+<style>
+@font-face { font-family: "IS Plasma"; src: url("/assets/fonts/ISPlasma-Regular.otf") format("opentype"); }
+:root { --ink: #543f3f; --line: rgba(84, 63, 63, 0.18); --soft: rgba(84, 63, 63, 0.55); --bg: #fff; --hi: #f6f3f2; --pad: 18px; }
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+html, body { height: 100%; }
+body { font: 15px/1.35 "IS Plasma", system-ui, sans-serif; color: var(--ink); background: var(--bg); display: grid; grid-template-rows: auto 1fr; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; border-bottom: 1px solid transparent; cursor: pointer; padding: 2px 0; }
+button:hover, button:focus-visible { border-bottom-color: var(--ink); outline: none; }
+button:disabled { opacity: 0.35; cursor: default; border-bottom-color: transparent; }
+
+header { display: flex; gap: 24px; align-items: baseline; padding: var(--pad); border-bottom: 1px solid var(--line); }
+header h1 { font: inherit; margin-right: auto; }
+.status { color: var(--soft); }
+.status.dirty { color: var(--ink); }
+
+main { display: grid; grid-template-columns: 300px 1fr; min-height: 0; }
+aside { border-right: 1px solid var(--line); overflow-y: auto; padding: var(--pad); display: flex; flex-direction: column; gap: 14px; }
+.list { list-style: none; }
+.list li { display: flex; justify-content: space-between; gap: 1em; padding: 3px 0; border-bottom: 1px solid transparent; cursor: pointer; user-select: none; }
+.list li:hover, .list li.is-active { border-bottom-color: var(--ink); }
+.list li.is-hidden .t { color: var(--soft); }
+.list li .c { color: var(--soft); }
+.list li.drag-over { border-top: 1px solid var(--ink); }
+.hint { color: var(--soft); font-size: 13px; }
+
+section.editor { overflow-y: auto; padding: var(--pad) calc(var(--pad) * 2) 80px; }
+.empty { color: var(--soft); padding-top: 40px; }
+.field { display: grid; grid-template-columns: 180px minmax(0, 640px); gap: 6px 16px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.field label { color: var(--soft); }
+.field input[type=text], .field textarea, .field select { width: 100%; border: 0; border-bottom: 1px solid transparent; background: var(--hi); padding: 6px 8px; }
+.field input[type=text]:focus, .field textarea:focus, .field select:focus { outline: none; border-bottom-color: var(--ink); }
+.field textarea { min-height: 90px; resize: vertical; }
+.field .note { grid-column: 2; color: var(--soft); font-size: 13px; }
+.row { display: flex; gap: 18px; align-items: baseline; }
+
+.field.media { grid-template-columns: 1fr; }
+.field input[type=checkbox] { justify-self: start; width: 16px; height: 16px; accent-color: var(--ink); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 10px; }
+.tile { position: relative; background: var(--hi); aspect-ratio: 4 / 3; cursor: grab; }
+.tile img, .tile video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.tile .n { position: absolute; left: 6px; top: 4px; font-size: 12px; background: var(--bg); padding: 0 4px; }
+.tile .x { position: absolute; right: 4px; top: 2px; background: var(--bg); padding: 0 6px; font-size: 13px; }
+.tile.dragging { opacity: 0.3; }
+.tile.drag-over { outline: 1px solid var(--ink); outline-offset: 3px; }
+.drop { margin-top: 12px; border: 1px dashed var(--soft); padding: 22px; text-align: center; color: var(--soft); }
+.drop.over { border-color: var(--ink); color: var(--ink); }
+.danger { margin-top: 28px; }
+
+dialog { margin: auto; border: 1px solid var(--ink); padding: 22px; width: min(560px, 92vw); color: var(--ink); }
+dialog::backdrop { background: rgba(255, 255, 255, 0.7); }
+dialog h2 { font: inherit; margin-bottom: 12px; }
+dialog input { width: 100%; border: 0; background: var(--hi); padding: 6px 8px; margin: 6px 0 14px; }
+dialog pre { white-space: pre-wrap; font: 13px/1.4 ui-monospace, monospace; background: var(--hi); padding: 10px; max-height: 240px; overflow: auto; margin-bottom: 14px; }
+.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 8px 14px; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+.toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Portfolio CMS</h1>
+  <span class="status" id="status">Loading…</span>
+  <button id="save" disabled>Save</button>
+  <a href="/" target="_blank" rel="noopener" style="color:inherit">Preview site</a>
+  <button id="publish">Publish…</button>
+</header>
+<main>
+  <aside>
+    <ul class="list" id="list"></ul>
+    <p class="hint">Drag to reorder the index. Grey titles are hidden on the site.</p>
+    <button id="add" style="align-self:flex-start">+ New project</button>
+  </aside>
+  <section class="editor" id="editor"><p class="empty">Choose a project on the left.</p></section>
+</main>
+
+<dialog id="pub">
+  <h2>Publish to GitHub</h2>
+  <p class="hint" id="pub-changes"></p>
+  <label for="pub-msg" class="hint">Short note about what changed</label>
+  <input id="pub-msg" type="text" placeholder="Update projects">
+  <pre id="pub-log" hidden></pre>
+  <div class="row"><button id="pub-go">Publish</button><button id="pub-close">Close</button></div>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+  const $ = (s) => document.querySelector(s);
+  let data = null;
+  let current = null;   // slug of the project being edited
+  let dirty = false;
+
+  const projects = () => data.projects;
+  const sorted = () => [...projects()].sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9));
+  const bySlug = (s) => projects().find((p) => p.slug === s);
+  const isVideo = (p) => /\.(mp4|webm|mov)$/i.test(p);
+  const slugify = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+  function toast(msg) {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  function setDirty(v) {
+    dirty = v;
+    $("#save").disabled = !v;
+    const s = $("#status");
+    s.textContent = v ? "Unsaved changes" : "All changes saved";
+    s.classList.toggle("dirty", v);
+  }
+
+  function renumber(list) {
+    list.forEach((p, i) => (p.order = i + 1));
+  }
+
+  // ---------- project list ----------
+  function renderList() {
+    const ul = $("#list");
+    ul.replaceChildren();
+    const practices = Object.fromEntries((data.practices || []).map((x) => [x.id, x.label]));
+    sorted().forEach((p) => {
+      const li = document.createElement("li");
+      li.draggable = true;
+      li.dataset.slug = p.slug;
+      li.classList.toggle("is-active", p.slug === current);
+      li.classList.toggle("is-hidden", p.active === false);
+      const t = document.createElement("span");
+      t.className = "t";
+      t.textContent = p.title || "(untitled)";
+      const c = document.createElement("span");
+      c.className = "c";
+      c.textContent = practices[p.practice] || "";
+      li.append(t, c);
+      li.addEventListener("click", () => select(p.slug));
+      li.addEventListener("dragstart", (e) => e.dataTransfer.setData("text/slug", p.slug));
+      li.addEventListener("dragover", (e) => { e.preventDefault(); li.classList.add("drag-over"); });
+      li.addEventListener("dragleave", () => li.classList.remove("drag-over"));
+      li.addEventListener("drop", (e) => {
+        e.preventDefault();
+        li.classList.remove("drag-over");
+        const from = e.dataTransfer.getData("text/slug");
+        if (!from || from === p.slug) return;
+        const list = sorted();
+        const moved = list.splice(list.findIndex((x) => x.slug === from), 1)[0];
+        list.splice(list.findIndex((x) => x.slug === p.slug), 0, moved);
+        renumber(list);
+        setDirty(true);
+        renderList();
+      });
+      ul.append(li);
+    });
+  }
+
+  function select(slug) {
+    current = slug;
+    renderList();
+    renderEditor();
+  }
+
+  // ---------- editor ----------
+  function field(labelText, control, note) {
+    const row = document.createElement("div");
+    row.className = "field";
+    const label = document.createElement("label");
+    label.textContent = labelText;
+    if (control.id) label.htmlFor = control.id;
+    row.append(label, control);
+    if (note) {
+      const n = document.createElement("p");
+      n.className = "note";
+      n.textContent = note;
+      row.append(n);
+    }
+    return row;
+  }
+
+  function input(id, value, onInput) {
+    const el = document.createElement("input");
+    el.type = "text";
+    el.id = id;
+    el.value = value || "";
+    el.addEventListener("input", () => { onInput(el.value); setDirty(true); });
+    return el;
+  }
+
+  function renderEditor() {
+    const host = $("#editor");
+    host.replaceChildren();
+    const p = bySlug(current);
+    if (!p) {
+      host.innerHTML = '<p class="empty">Choose a project on the left.</p>';
+      return;
+    }
+
+    host.append(field("Title", input("f-title", p.title, (v) => { p.title = v; renderList(); })));
+
+    const slug = input("f-slug", p.slug, (v) => { p.slug = v; current = v; renderList(); });
+    host.append(field("Web address", slug, "Lowercase letters, digits and dashes only. It appears after # in the address."));
+
+    const cat = document.createElement("select");
+    cat.id = "f-cat";
+    (data.practices || []).forEach((x) => {
+      const o = document.createElement("option");
+      o.value = x.id;
+      o.textContent = x.label;
+      cat.append(o);
+    });
+    cat.value = p.practice || "";
+    cat.addEventListener("change", () => { p.practice = cat.value; setDirty(true); renderList(); });
+    host.append(field("Category", cat));
+
+    const desc = document.createElement("textarea");
+    desc.id = "f-desc";
+    desc.value = p.description || "";
+    desc.addEventListener("input", () => { p.description = desc.value; setDirty(true); });
+    host.append(field("Description", desc));
+
+    const vis = document.createElement("input");
+    vis.type = "checkbox";
+    vis.id = "f-vis";
+    vis.checked = p.active !== false;
+    vis.addEventListener("change", () => { p.active = vis.checked; setDirty(true); renderList(); });
+    host.append(field("Visible on the site", vis));
+
+    host.append(renderMedia(p));
+
+    const del = document.createElement("button");
+    del.className = "danger";
+    del.textContent = "Delete this project";
+    del.addEventListener("click", () => {
+      if (!confirm(`Delete “${p.title}”? Its files go to cms/trash when you save.`)) return;
+      data.projects = projects().filter((x) => x !== p);
+      renumber(sorted());
+      current = null;
+      setDirty(true);
+      renderList();
+      renderEditor();
+    });
+    host.append(del);
+  }
+
+  function renderMedia(p) {
+    const wrap = document.createElement("div");
+    wrap.className = "field media";
+    const label = document.createElement("label");
+    label.textContent = "Images and videos (drag to reorder, the first one is the cover)";
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    p.images = p.images || [];
+
+    p.images.forEach((path, i) => {
+      const tile = document.createElement("div");
+      tile.className = "tile";
+      tile.draggable = true;
+      const media = document.createElement(isVideo(path) ? "video" : "img");
+      media.src = path;
+      if (media.tagName === "VIDEO") { media.muted = true; media.preload = "metadata"; }
+      else media.alt = "";
+      const n = document.createElement("span");
+      n.className = "n";
+      n.textContent = String(i + 1);
+      const x = document.createElement("button");
+      x.className = "x";
+      x.textContent = "×";
+      x.setAttribute("aria-label", "Remove");
+      x.addEventListener("click", () => { p.images.splice(i, 1); setDirty(true); renderEditor(); });
+      tile.append(media, n, x);
+      tile.addEventListener("dragstart", (e) => { tile.classList.add("dragging"); e.dataTransfer.setData("text/index", String(i)); });
+      tile.addEventListener("dragend", () => tile.classList.remove("dragging"));
+      tile.addEventListener("dragover", (e) => { if (e.dataTransfer.types.includes("text/index")) { e.preventDefault(); tile.classList.add("drag-over"); } });
+      tile.addEventListener("dragleave", () => tile.classList.remove("drag-over"));
+      tile.addEventListener("drop", (e) => {
+        if (!e.dataTransfer.types.includes("text/index")) return;
+        const from = Number(e.dataTransfer.getData("text/index"));
+        e.preventDefault();
+        const [moved] = p.images.splice(from, 1);
+        p.images.splice(i, 0, moved);
+        setDirty(true);
+        renderEditor();
+      });
+      grid.append(tile);
+    });
+
+    const drop = document.createElement("div");
+    drop.className = "drop";
+    drop.textContent = "Drop images or videos here, or click to choose files";
+    const picker = document.createElement("input");
+    picker.type = "file";
+    picker.multiple = true;
+    picker.accept = "image/*,video/*";
+    picker.hidden = true;
+    drop.addEventListener("click", () => picker.click());
+    picker.addEventListener("change", () => upload(p, picker.files));
+    drop.addEventListener("dragover", (e) => { if (e.dataTransfer.types.includes("Files")) { e.preventDefault(); drop.classList.add("over"); } });
+    drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+    drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); upload(p, e.dataTransfer.files); });
+
+    wrap.append(label, grid, drop, picker);
+    return wrap;
+  }
+
+  async function upload(p, files) {
+    const folder = p.folder || `assets/projects/${p.slug}`;
+    p.folder = folder;
+    for (const file of files) {
+      toast(`Uploading ${file.name}…`);
+      const res = await fetch(`/api/upload?folder=${encodeURIComponent(folder)}`, {
+        method: "POST",
+        headers: { "X-Filename": encodeURIComponent(file.name) },
+        body: file,
+      });
+      const out = await res.json();
+      if (!res.ok) { alert(out.error); continue; }
+      p.images.push(out.path);
+      setDirty(true);
+    }
+    renderEditor();
+    toast("Added. Remember to save.");
+  }
+
+  // ---------- new project ----------
+  $("#add").addEventListener("click", () => {
+    const title = prompt("Title of the new project?");
+    if (!title) return;
+    let slug = slugify(title) || "project";
+    let n = 2;
+    while (bySlug(slug)) slug = `${slugify(title)}-${n++}`;
+    renumber(sorted());
+    projects().push({
+      id: slug,
+      slug,
+      title,
+      active: true,
+      order: projects().length + 1,
+      description: "",
+      practice: (data.practices?.[0]?.id) || "web",
+      indent: 0,
+      folder: `assets/projects/${slug}`,
+      images: [],
+    });
+    setDirty(true);
+    select(slug);
+  });
+
+  // ---------- save ----------
+  async function save() {
+    const res = await fetch("/api/projects", { method: "POST", body: JSON.stringify(data) });
+    const out = await res.json();
+    if (!res.ok) { alert(out.error); return false; }
+    setDirty(false);
+    toast("Saved");
+    return true;
+  }
+  $("#save").addEventListener("click", save);
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === "s") { e.preventDefault(); if (dirty) save(); }
+  });
+  window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  // ---------- publish ----------
+  const dlg = $("#pub");
+  $("#publish").addEventListener("click", async () => {
+    if (dirty && !(await save())) return;
+    const res = await fetch("/api/changes");
+    const { changes } = await res.json();
+    $("#pub-changes").textContent = changes.length
+      ? `${changes.length} file(s) changed since the last publish.`
+      : "Nothing new since the last publish.";
+    $("#pub-log").hidden = true;
+    $("#pub-go").disabled = false;
+    dlg.showModal();
+  });
+  $("#pub-close").addEventListener("click", () => dlg.close());
+  $("#pub-go").addEventListener("click", async () => {
+    $("#pub-go").disabled = true;
+    const log = $("#pub-log");
+    log.hidden = false;
+    log.textContent = "Publishing…";
+    const res = await fetch("/api/publish", { method: "POST", body: JSON.stringify({ message: $("#pub-msg").value }) });
+    const out = await res.json();
+    log.textContent = (out.ok ? (out.pushed ? "Published. The site updates in a minute or two.\n\n" : "") : "Something went wrong:\n\n") + (out.log || out.error || "");
+    if (!out.ok && /push|auth|credential|denied/i.test(out.log || "")) {
+      log.textContent += "\n\nThe changes are committed on your computer. Push them with GitHub Desktop (Push origin).";
+    }
+  });
+
+  // ---------- start ----------
+  fetch("/api/projects")
+    .then((r) => r.json())
+    .then((d) => {
+      data = d;
+      setDirty(false);
+      renderList();
+      const first = sorted()[0];
+      if (first) select(first.slug);
+    })
+    .catch(() => ($("#status").textContent = "Could not load data/projects.json"));
+}
+</script>
+</body>
+</html>
