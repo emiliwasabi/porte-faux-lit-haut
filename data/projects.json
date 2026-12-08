@@ -54,11 +54,10 @@
       "indent": 0,
       "folder": "assets/projects/awiar",
       "images": [
-        "/assets/projects/awiar/awiar1.jpg",
-        "/assets/projects/awiar/awiar2.jpg",
-        "/assets/projects/awiar/awiar3.jpg",
-        "/assets/projects/awiar/awiar4.jpg",
-        "/assets/projects/awiar/awiar5.jpg"
+        "/assets/projects/awiar/awiar_1.mp4",
+        "/assets/projects/awiar/awiar_2.jpg",
+        "/assets/projects/awiar/awiar_3.jpg",
+        "/assets/projects/awiar/awiar_4.jpg"
       ],
       "order": 6,
       "cropImages": false
@@ -108,8 +107,7 @@
       "images": [
         "/assets/projects/librarynth/librarynth5.jpeg",
         "/assets/projects/librarynth/librarynth7.mp4",
-        "/assets/projects/librarynth/librarynth4.png",
-        "/assets/projects/librarynth/librarynth6.mp4"
+        "/assets/projects/librarynth/librarynth4.png"
       ]
     },
     {
@@ -159,7 +157,6 @@
       "folder": "assets/projects/fallworkshop",
       "images": [
         "/assets/projects/fallworkshop/main23.jpg",
-        "/assets/projects/fallworkshop/fallworkshopvertical.mp4",
         "/assets/projects/fallworkshop/fallworkshop7.jpg"
       ]
     },
@@ -191,7 +188,6 @@
         "/assets/projects/modular/modular5.mp4",
         "/assets/projects/modular/modular2.mp4",
         "/assets/projects/modular/modular3.mp4",
-        "/assets/projects/modular/modular1.png",
         "/assets/projects/modular/modular4.mp4"
       ],
       "order": 2
@@ -308,7 +304,6 @@
         "/assets/projects/celience/Composition-1_2.mp4",
         "/assets/projects/celience/f2ec6d9a-182e-4818-9879-e841ce86ca07.jpg",
         "/assets/projects/celience/Composition-1_3.mp4",
-        "/assets/projects/celience/IMG_8317.jpg",
         "/assets/projects/celience/Composition-1_4.mp4"
       ]
     }
