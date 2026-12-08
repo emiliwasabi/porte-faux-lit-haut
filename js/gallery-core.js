@@ -396,47 +396,6 @@
       syncProjectState();
     }
 
-    function showIndexPreview(slug) {
-      if (!galleryHost || activeSlug || document.body.dataset.page !== '2') return;
-      const project = bySlug(slug);
-      const filename = project?.images?.[0];
-      if (!filename) return;
-      const wrap = document.createElement('div');
-      wrap.className = 'project-gallery project-gallery--preview';
-      const fig = document.createElement('figure');
-      fig.className = 'project-gallery__item';
-      appendMedia(fig, project, filename, 'project-gallery__media', { eager: true, high: true });
-      wrap.append(fig);
-      galleryHost.replaceChildren(wrap);
-      galleryHost.hidden = false;
-    }
-
-    function clearIndexPreview() {
-      if (activeSlug || !galleryHost) return;
-      galleryHost.replaceChildren();
-      galleryHost.hidden = true;
-    }
-
-    document.addEventListener('pointerover', (event) => {
-      if (!(event.target instanceof Element)) return;
-      const entry = event.target.closest('a.index-entry, .gutter-item');
-      if (entry) showIndexPreview(entry.id || entry.dataset.slug);
-    });
-    document.addEventListener('pointerout', (event) => {
-      if (!(event.target instanceof Element)) return;
-      const from = event.target.closest('a.index-entry, .gutter-item');
-      const to = event.relatedTarget instanceof Element ? event.relatedTarget.closest('a.index-entry, .gutter-item') : null;
-      if (from && !to) clearIndexPreview();
-    });
-
-    galleryHost?.addEventListener('click', (event) => {
-      const media = event.target.closest('.project-gallery__media');
-      if (!media || !activeSlug) return;
-      event.preventDefault();
-      event.stopPropagation();
-      showLightboxMedia(Number(media.closest('.project-gallery__item')?.dataset.imageIndex));
-    });
-
     lightbox?.addEventListener('click', (event) => {
       if (event.target === lightbox) closeLightbox();
     });

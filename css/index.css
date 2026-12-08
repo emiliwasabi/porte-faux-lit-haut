@@ -14,8 +14,15 @@ body[data-page="1"] .index-host--cover {
 }
 
 .index-host--above {
-  padding-left: clamp(16px, 2vw, 32px);
+  padding-left: clamp(6px, 0.6vw, 10px);
   padding-right: clamp(16px, 2vw, 32px);
+}
+
+/* Index: left-aligned, flush against the cover column's right edge */
+.index-host--above .index-body {
+  margin: 0;
+  text-align: left;
+  text-wrap: wrap;
 }
 
 body[data-page="2"] a.index-entry {
@@ -91,7 +98,7 @@ a.index-entry.is-active:hover {
 
 .index-legend-host {
   position: fixed;
-  left: calc(100vw - var(--rail-width) - var(--text-col));
+  left: var(--gallery-w);
   right: var(--rail-width);
   bottom: clamp(1rem, 2.5vh, 1.75rem);
   z-index: 4;

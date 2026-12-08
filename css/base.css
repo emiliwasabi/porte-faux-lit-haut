@@ -29,7 +29,8 @@ body {
   --ghost-opacity: 0.55;
   --veil-opacity: 0.1;
   --cover-column-opacity: 0.06;
-  --text-col: clamp(300px, 30vw, 460px);
+  /* gallery ends where the cover's image column ends */
+  --gallery-w: calc(50vw + var(--gutter-width) / 2);
   --rail-pad: clamp(10px, 1.2vw, 18px);
   --rail-width: calc(var(--gutter-width) + var(--rail-pad) * 2);
   --ink: #543f3f;

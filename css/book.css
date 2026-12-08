@@ -154,7 +154,7 @@ body[data-page="3"] .spread-under .index-host--under {
   z-index: 3;
   display: grid;
   /* gallery | text (index, description, about) | thumbnail rail */
-  grid-template-columns: minmax(0, 1fr) var(--text-col) var(--rail-width);
+  grid-template-columns: var(--gallery-w) minmax(0, 1fr) var(--rail-width);
   width: 100vw;
   height: 100vh;
 }
