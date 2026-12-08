@@ -60,7 +60,8 @@
         "/assets/projects/awiar/awiar4.jpg",
         "/assets/projects/awiar/awiar5.jpg"
       ],
-      "order": 5
+      "order": 5,
+      "cropImages": false
     },
     {
       "id": "kunstmuseum",
@@ -291,7 +292,8 @@
         "/assets/projects/variance/CleanShot-2026-11-20-at-13.32.11-2x.png",
         "/assets/projects/variance/Variance_Marchea-Suivre_reduce.mp4",
         "/assets/projects/variance/CleanShot-2026-11-20-at-13.32.03-2x.png"
-      ]
+      ],
+      "cropImages": false
     },
     {
       "id": "celience",
