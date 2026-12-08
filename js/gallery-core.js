@@ -220,12 +220,15 @@
       const url = window.projectImageSrc(project, filename);
       // crop point chosen in the CMS ("x% y%"), centre by default
       const focus = className === 'project-gallery__media' ? project.focus?.[filename] : null;
+      // web versions made by the CMS: small image for normal screens, poster for videos
+      const meta = project.media?.[filename] || {};
+      const pub = (p) => (p ? window.projectImageSrc(project, p) : undefined);
       if (window.isVideoMedia(filename)) {
         const video = document.createElement('video');
         video.className = className;
         if (focus) video.style.objectPosition = focus;
         video.setAttribute('aria-hidden', 'true');
-        window.assignProjectMedia(video, url, { eager, high });
+        window.assignProjectMedia(video, url, { eager, high, poster: pub(meta.poster) });
         fig.append(video);
         if (className === 'project-gallery__media') addSoundToggle(fig, video);
         return;
@@ -234,7 +237,13 @@
       img.className = className;
       img.alt = '';
       if (focus) img.style.objectPosition = focus;
-      window.assignProjectMedia(img, url, { eager, high, sizes });
+      const srcset = meta.small && meta.w ? `${pub(meta.small)} 1400w, ${url} ${meta.w}w` : undefined;
+      window.assignProjectMedia(img, url, {
+        eager,
+        high,
+        srcset,
+        sizes: srcset ? '(max-width: 700px) 100vw, 80vw' : sizes,
+      });
       fig.append(img);
     }
 

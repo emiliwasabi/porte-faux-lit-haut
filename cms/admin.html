@@ -52,6 +52,8 @@ section.editor { overflow-y: auto; padding: var(--pad) calc(var(--pad) * 2) 80px
 .tile .crop { position: absolute; left: 4px; bottom: 4px; background: var(--bg); padding: 0 6px; font-size: 13px; }
 .tile .snd { position: absolute; right: 4px; bottom: 4px; background: var(--bg); padding: 0 6px; font-size: 12px; color: var(--soft); }
 .tile .snd.yes { color: var(--ink); }
+.tile .size { position: absolute; left: 6px; top: 24px; font-size: 12px; background: var(--bg); padding: 0 4px; color: var(--soft); }
+.tile .size.heavy { color: #b3261e; }
 .tile .play { position: absolute; right: 4px; bottom: 26px; background: var(--bg); padding: 0 6px; font-size: 13px; }
 
 #crop-dlg { width: min(1100px, 94vw); }
@@ -83,6 +85,7 @@ dialog pre { white-space: pre-wrap; font: 13px/1.4 ui-monospace, monospace; back
   <span class="status" id="status">Loading…</span>
   <button id="save" disabled>Save</button>
   <a href="/" target="_blank" rel="noopener" style="color:inherit">Preview site</a>
+  <button id="optimize-all">Optimise all</button>
   <button id="publish">Publish…</button>
 </header>
 <main>
@@ -270,6 +273,7 @@ dialog pre { white-space: pre-wrap; font: 13px/1.4 ui-monospace, monospace; back
     host.append(field("Crop images to fill the screen", crop, "Untick to show every image whole, at the column width."));
 
     host.append(renderMedia(p));
+    fillSizes();
 
     const del = document.createElement("button");
     del.className = "danger";
@@ -404,6 +408,22 @@ dialog pre { white-space: pre-wrap; font: 13px/1.4 ui-monospace, monospace; back
     cropTarget = null;
   });
 
+  // ---------- file sizes ----------
+  const fmtSize = (b) => (b >= 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.round(b / 1e3)} KB`);
+  async function fillSizes() {
+    try {
+      const sizes = await (await fetch("/api/sizes")).json();
+      document.querySelectorAll(".tile .size").forEach((el) => {
+        const b = sizes[el.dataset.path];
+        if (!b) { el.textContent = "not saved yet"; return; }
+        const heavy = isVideo(el.dataset.path) ? b > 40e6 : b > 3e6;
+        el.textContent = fmtSize(b) + (heavy ? " · heavy" : "");
+        el.classList.toggle("heavy", heavy);
+        el.title = heavy ? "Heavy for the web: try Optimise all, or a smaller export." : "";
+      });
+    } catch { /* sizes are only a hint */ }
+  }
+
   function renderMedia(p) {
     const wrap = document.createElement("div");
     wrap.className = "field media";
@@ -432,6 +452,7 @@ dialog pre { white-space: pre-wrap; font: 13px/1.4 ui-monospace, monospace; back
       x.addEventListener("click", () => {
         p.images.splice(i, 1);
         if (p.focus) delete p.focus[path];
+        if (p.media) delete p.media[path];
         setDirty(true);
         renderEditor();
       });
@@ -439,7 +460,10 @@ dialog pre { white-space: pre-wrap; font: 13px/1.4 ui-monospace, monospace; back
       crop.className = "crop";
       crop.textContent = "Crop";
       crop.addEventListener("click", () => openCrop(p, path));
-      tile.append(media, n, x, crop);
+      const size = document.createElement("span");
+      size.className = "size";
+      size.dataset.path = path;
+      tile.append(media, n, x, crop, size);
       if (media.tagName === "VIDEO") addSoundInfo(tile, media);
       tile.addEventListener("dragstart", (e) => { tile.classList.add("dragging"); e.dataTransfer.setData("text/index", String(i)); });
       tile.addEventListener("dragend", () => tile.classList.remove("dragging"));
@@ -479,7 +503,7 @@ dialog pre { white-space: pre-wrap; font: 13px/1.4 ui-monospace, monospace; back
     const folder = p.folder || `assets/projects/${p.slug}`;
     p.folder = folder;
     for (const file of files) {
-      toast(`Uploading ${file.name}…`);
+      toast(`Uploading and optimising ${file.name}… (videos can take a minute)`);
       const res = await fetch(`/api/upload?folder=${encodeURIComponent(folder)}`, {
         method: "POST",
         headers: { "X-Filename": encodeURIComponent(file.name) },
@@ -488,10 +512,14 @@ dialog pre { white-space: pre-wrap; font: 13px/1.4 ui-monospace, monospace; back
       const out = await res.json();
       if (!res.ok) { alert(out.error); continue; }
       p.images.push(out.path);
+      if (out.meta && Object.keys(out.meta).length) {
+        p.media = p.media || {};
+        p.media[out.path] = out.meta;
+      }
       setDirty(true);
     }
     renderEditor();
-    toast("Added. Remember to save.");
+    toast("Added and optimised. Remember to save.");
   }
 
   // ---------- new project ----------
@@ -557,6 +585,28 @@ dialog pre { white-space: pre-wrap; font: 13px/1.4 ui-monospace, monospace; back
     log.textContent = (out.ok ? (out.pushed ? "Published. The site updates in a minute or two.\n\n" : "") : "Something went wrong:\n\n") + (out.log || out.error || "");
     if (!out.ok && /push|auth|credential|denied/i.test(out.log || "")) {
       log.textContent += "\n\nThe changes are committed on your computer. Push them with GitHub Desktop (Push origin).";
+    }
+  });
+
+  // ---------- optimise all ----------
+  $("#optimize-all").addEventListener("click", async () => {
+    if (dirty && !(await save())) return;
+    if (!confirm("Make web versions of every file that doesn't have them yet? Originals are kept in the originals folder. Videos can take several minutes.")) return;
+    const btn = $("#optimize-all");
+    btn.disabled = true;
+    btn.textContent = "Optimising…";
+    try {
+      const out = await (await fetch("/api/optimize-all", { method: "POST" })).json();
+      data = await (await fetch("/api/projects")).json();
+      setDirty(false);
+      renderList();
+      renderEditor();
+      alert(`Optimised ${out.done} file(s).` + (out.errors?.length ? `\n\nProblems:\n${out.errors.join("\n")}` : "") + "\n\nCheck the site with Preview, then Publish.");
+    } catch (e) {
+      alert("Optimise all failed: " + e);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Optimise all";
     }
   });
 

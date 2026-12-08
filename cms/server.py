@@ -21,14 +21,21 @@ import webbrowser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, unquote, urlparse
 
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import optimize  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "projects.json")
 MEDIA_ROOT = os.path.join(ROOT, "assets", "projects")
 CMS_DIR = os.path.join(ROOT, "cms")
+ORIGINALS = os.path.join(ROOT, "originals")
 BACKUPS = os.path.join(CMS_DIR, "backups")
 TRASH = os.path.join(CMS_DIR, "trash")
 PORT = int(os.environ.get("PORT", "8765"))
-MEDIA_EXT = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".mp4", ".webm", ".mov"}
+MEDIA_EXT = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".heic", ".tif", ".tiff",
+             ".mp4", ".webm", ".mov", ".m4v"}
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 KEEP_BACKUPS = 30
 
@@ -45,7 +52,43 @@ def safe_filename(name):
 
 
 def media_refs(data):
-    return {img for p in data.get("projects", []) for img in p.get("images", [])}
+    """Every published file a project uses: main files plus their small/poster versions."""
+    refs = set()
+    for p in data.get("projects", []):
+        meta = p.get("media", {}) or {}
+        for img in p.get("images", []):
+            refs.add(img)
+            for key in ("small", "poster"):
+                if meta.get(img, {}).get(key):
+                    refs.add(meta[img][key])
+    return refs
+
+
+def unique_stem(target_dir, stem):
+    """A name not used yet by any file in the folder (any extension or variant)."""
+    taken = {os.path.splitext(f)[0].split("@")[0].replace(".poster", "") for f in os.listdir(target_dir)}
+    candidate, n = stem, 2
+    while candidate in taken:
+        candidate = f"{stem}-{n}"
+        n += 1
+    return candidate
+
+
+def keep_original(src_bytes_or_path, folder_rel, filename):
+    """Store the untouched original in originals/ (never published)."""
+    dest_dir = os.path.join(ORIGINALS, folder_rel)
+    os.makedirs(dest_dir, exist_ok=True)
+    base, ext = os.path.splitext(filename)
+    dest, n = os.path.join(dest_dir, filename), 2
+    while os.path.exists(dest):
+        dest = os.path.join(dest_dir, f"{base}-{n}{ext}")
+        n += 1
+    if isinstance(src_bytes_or_path, bytes):
+        with open(dest, "wb") as f:
+            f.write(src_bytes_or_path)
+    else:
+        shutil.move(src_bytes_or_path, dest)
+    return dest
 
 
 def validate(data):
@@ -129,6 +172,15 @@ class Handler(SimpleHTTPRequestHandler):
         elif path == "/api/projects":
             with open(DATA, encoding="utf-8") as f:
                 return self.send_json(json.load(f))
+        elif path == "/api/sizes":
+            with open(DATA, encoding="utf-8") as f:
+                refs = media_refs(json.load(f))
+            sizes = {}
+            for ref in refs:
+                fp = os.path.join(ROOT, ref.lstrip("/"))
+                if inside(fp, MEDIA_ROOT) and os.path.isfile(fp):
+                    sizes[ref] = os.path.getsize(fp)
+            return self.send_json(sizes)
         elif path == "/api/changes":
             code, out = git("status", "--porcelain", "--", "data", "assets")
             return self.send_json({"changes": out.splitlines() if code == 0 else []})
@@ -186,6 +238,8 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.upload(parse_qs(url.query).get("folder", [""])[0])
             if url.path == "/api/publish":
                 return self.publish()
+            if url.path == "/api/optimize-all":
+                return self.optimize_all()
         except ValueError as e:
             return self.send_json({"error": str(e)}, 400)
         except Exception as e:  # keep the server alive, show the reason
@@ -213,14 +267,49 @@ class Handler(SimpleHTTPRequestHandler):
         if ext not in MEDIA_EXT:
             raise ValueError(f"{name}: only images and videos ({', '.join(sorted(MEDIA_EXT))}).")
         os.makedirs(target_dir, exist_ok=True)
-        dest, n = os.path.join(target_dir, name), 2
-        while os.path.exists(dest):
-            dest = os.path.join(target_dir, f"{base}-{n}{ext}")
-            n += 1
-        with open(dest, "wb") as f:
-            f.write(self.body())
-        rel = os.path.relpath(dest, ROOT).replace(os.sep, "/")
-        self.send_json({"path": "/" + rel})
+        folder_rel = os.path.relpath(target_dir, MEDIA_ROOT)
+        original = keep_original(self.body(), folder_rel, name)
+        stem = unique_stem(target_dir, base)
+        path, meta = optimize.process(original, target_dir, stem, ROOT)
+        self.send_json({"path": path, "meta": meta})
+
+    def optimize_all(self):
+        """Optimise every file that has no web versions yet. Originals go to originals/."""
+        with open(DATA, encoding="utf-8") as f:
+            data = json.load(f)
+        done, skipped, errors = 0, 0, []
+        for p in data.get("projects", []):
+            media = p.setdefault("media", {})
+            new_images = []
+            for path in p.get("images", []):
+                fp = os.path.join(ROOT, path.lstrip("/"))
+                if path in media or not inside(fp, MEDIA_ROOT) or not os.path.isfile(fp):
+                    new_images.append(path)
+                    skipped += 1
+                    continue
+                target_dir = os.path.dirname(fp)
+                stem = os.path.splitext(os.path.basename(fp))[0]
+                original = None
+                try:
+                    original = keep_original(fp, os.path.relpath(target_dir, MEDIA_ROOT), os.path.basename(fp))
+                    new_path, meta = optimize.process(original, target_dir, stem, ROOT)
+                except Exception as e:  # put the file back and keep going with the others
+                    if original and os.path.exists(original) and not os.path.exists(fp):
+                        shutil.copy2(original, fp)
+                    errors.append(f"{path}: {e}")
+                    new_images.append(path)
+                    continue
+                media[new_path] = meta
+                if new_path != path and p.get("focus", {}).get(path):
+                    p["focus"][new_path] = p["focus"].pop(path)
+                new_images.append(new_path)
+                done += 1
+            p["images"] = new_images
+            if not media:
+                p.pop("media", None)
+        backup()
+        write_json(data)
+        self.send_json({"ok": not errors, "done": done, "skipped": skipped, "errors": errors})
 
     def publish(self):
         message = (json.loads(self.body().decode("utf-8") or "{}").get("message") or "").strip()

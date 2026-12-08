@@ -19,6 +19,10 @@
         }
         warmUrl(url)
           .then(() => {
+            if (el.dataset.srcset) {
+              el.srcset = el.dataset.srcset;
+              el.removeAttribute("data-srcset");
+            }
             el.src = url;
             el.removeAttribute("data-src");
             if (el instanceof HTMLVideoElement) {
@@ -30,7 +34,13 @@
         lazyObserver.unobserve(el);
       }
     },
-    { rootMargin: "280px 0px", threshold: 0.01 },
+    // watch the scrolling gallery column (not the window) and start loading
+    // one screen ahead, so the next image is ready when you scroll
+    {
+      root: document.querySelector(".layer-scroll--left"),
+      rootMargin: "100% 0px",
+      threshold: 0.01,
+    },
   );
 
   function warmUrl(url) {
@@ -101,8 +111,9 @@
     return `./${folder}/${filename}`;
   };
 
-  window.assignProjectMedia = (el, url, { eager = false, high = false, sizes } = {}) => {
+  window.assignProjectMedia = (el, url, { eager = false, high = false, sizes, srcset, poster } = {}) => {
     if (!url) return;
+    if (poster && el instanceof HTMLVideoElement) el.poster = poster;
 
     if (el instanceof HTMLVideoElement) {
       el.muted = true;
@@ -128,13 +139,15 @@
     if (eager) {
       el.loading = "eager";
       el.fetchPriority = high ? "high" : "auto";
+      if (srcset) el.srcset = srcset;
       el.src = url;
-      warmUrl(url);
+      if (!srcset) warmUrl(url);
       return;
     }
 
     el.loading = "lazy";
     el.fetchPriority = "low";
+    if (srcset) el.dataset.srcset = srcset;
     el.dataset.src = url;
     if (!el.getAttribute("src")) el.src = PLACEHOLDER;
     lazyObserver.observe(el);

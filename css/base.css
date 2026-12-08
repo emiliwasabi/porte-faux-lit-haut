@@ -30,9 +30,9 @@ body {
 
 body {
   /* colours: near-black warm brown background, white text */
-  --paper: #241b1b;
-  --paper-solid: #241b1b;
-  --paper-under: #241b1b;
+  --paper: #332525;
+  --paper-solid: #332525;
+  --paper-under: #332525;
   --ghost-opacity: 0.55;
   --veil-opacity: 0.1;
   --cover-column-opacity: 0.06;
