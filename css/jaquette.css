@@ -47,7 +47,7 @@
   margin: 0.2rem 0 0.5rem 0.45rem;
   padding: 0 0 0 0.65rem;
   border-left: 1px solid rgba(84, 63, 63, 0.35);
-  font-size: clamp(0.8rem, 0.9vw, 0.88rem);
+  font-size: var(--text-size);
   line-height: 1.35;
 }
 

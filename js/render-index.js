@@ -22,7 +22,11 @@
     title.className = "index-title";
     title.textContent = project.title;
 
-    a.append(title);
+    const kind = document.createElement("span");
+    kind.className = "index-practice";
+    kind.textContent = practice?.label || "";
+
+    a.append(title, kind);
     return a;
   }
 

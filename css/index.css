@@ -15,7 +15,7 @@ body[data-page="1"] .index-host--cover {
 
 .index-host--above {
   padding-top: var(--rail-pad);
-  padding-left: clamp(10px, 1.2vw, 18px);
+  padding-left: 0;
   padding-right: var(--rail-pad);
 }
 
@@ -24,6 +24,32 @@ body[data-page="1"] .index-host--cover {
   margin: 0;
   text-align: left;
   text-wrap: wrap;
+  line-height: 1.25;
+}
+
+/* One row per project: title left, category right, hairline underneath on hover */
+.index-host--above a.index-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+  border-bottom: 1px solid transparent;
+}
+
+.index-host--above a.index-entry:hover {
+  opacity: 1;
+  border-bottom-color: var(--ink);
+}
+
+.index-host--above a.index-entry.is-active,
+.index-host--above a.index-entry.is-active:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.index-practice {
+  flex: none;
+  text-align: right;
 }
 
 body[data-page="2"] a.index-entry {

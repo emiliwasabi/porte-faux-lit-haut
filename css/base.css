@@ -32,14 +32,17 @@ body {
   --slant: -16deg;
   /* gallery ends where the cover's image column ends */
   --gallery-w: calc(50vw + var(--gutter-width) / 2);
+  /* index column width and the gap between images and index */
+  --index-w: clamp(240px, 21vw, 340px);
+  --index-gap: clamp(8px, 0.8vw, 14px);
   --rail-pad: clamp(10px, 1.2vw, 18px);
   --rail-width: calc(var(--gutter-width) + var(--rail-pad) * 2);
   --ink: #543f3f;
   --text-size: clamp(0.98rem, 1vw, 1.06rem);
-  --index-size: clamp(0.76rem, 0.92vw, 0.88rem);
-  --index-flow-size: clamp(1rem, 2.05vw, 1.55rem);
-  --index-legend-size: clamp(0.58rem, 0.72vw, 0.68rem);
-  --about-colophon-size: clamp(0.62rem, 0.78vw, 0.74rem);
+  --index-size: var(--text-size);
+  --index-flow-size: var(--text-size);
+  --index-legend-size: var(--text-size);
+  --about-colophon-size: var(--text-size);
   --page-pad: clamp(20px, 3.8vw, 42px);
   --line-height: 0.4;
   --spine-clearance: clamp(1.5rem, 4.5vw, 3.25rem);
