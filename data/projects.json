@@ -48,8 +48,8 @@
       "id": "awiar",
       "slug": "awiar",
       "title": "A website is a room",
-      "active": false,
-      "description": "print, 3D, poster design.",
+      "active": true,
+      "description": "3D VR-sculpted posters. ",
       "practice": "print",
       "indent": 0,
       "folder": "assets/projects/awiar",
@@ -59,26 +59,24 @@
         "/assets/projects/awiar/awiar3.jpg",
         "/assets/projects/awiar/awiar4.jpg",
         "/assets/projects/awiar/awiar5.jpg"
-      ]
+      ],
+      "order": 5
     },
     {
       "id": "kunstmuseum",
-      "slug": "kunstmuseum",
+      "slug": "bundner",
       "title": "Bündner Kunst Museum",
       "order": 1,
-      "description": "A website for an art museum located in Chur, in the canton of Grisons.",
+      "description": "A website for the Bündner Kunstmuseum.",
       "practice": "web",
       "indent": 1,
       "folder": "assets/projects/kunstmuseum",
       "images": [
-        "/assets/projects/kunstmuseum/km6.jpg",
-        "/assets/projects/kunstmuseum/km0.mp4",
         "/assets/projects/kunstmuseum/km1.jpg",
+        "/assets/projects/kunstmuseum/km7.mp4",
         "/assets/projects/kunstmuseum/km2.jpg",
         "/assets/projects/kunstmuseum/km3.jpg",
-        "/assets/projects/kunstmuseum/km7.mp4",
-        "/assets/projects/kunstmuseum/km4.jpg",
-        "/assets/projects/kunstmuseum/km5.jpg"
+        "/assets/projects/kunstmuseum/km4.jpg"
       ]
     },
     {
@@ -86,34 +84,33 @@
       "slug": "prettylucky",
       "title": "Pretty Lucky",
       "active": false,
-      "description": "poster design.",
+      "description": "Calendar design for ECAL Christmas Market.",
       "practice": "print",
       "indent": 2,
       "folder": "assets/projects/prettylucky",
       "images": [
-        "/assets/projects/prettylucky/prettylucky1.jpeg",
+        "/assets/projects/prettylucky/prettylucky4.jpg",
         "/assets/projects/prettylucky/prettylucky2.jpeg",
         "/assets/projects/prettylucky/prettylucky3.jpeg",
-        "/assets/projects/prettylucky/prettylucky4.jpg"
-      ]
+        "/assets/projects/prettylucky/prettylucky1.jpeg"
+      ],
+      "order": 12
     },
     {
       "id": "librarynth",
       "slug": "librarynth",
       "title": "Librarynth",
-      "order": 6,
-      "description": "A digital library for the Jan Michalski Foundation’s Varia collection. Diploma project.",
+      "order": 10,
+      "description": "A digital library for the Jan Michalski Foundation’s Varia collection.",
       "practice": "web",
       "indent": 0,
       "folder": "assets/projects/librarynth",
       "images": [
         "/assets/projects/librarynth/librarynth5.jpeg",
-        "/assets/projects/librarynth/librarynth7.mp4",
         "/assets/projects/librarynth/librarynth4.png",
-        "/assets/projects/librarynth/librarynth6.mp4",
+        "/assets/projects/librarynth/librarynth7.mp4",
         "/assets/projects/librarynth/librarynth1.jpeg",
-        "/assets/projects/librarynth/librarynth2.jpg",
-        "/assets/projects/librarynth/librarynth3.png"
+        "/assets/projects/librarynth/librarynth6.mp4"
       ]
     },
     {
@@ -131,90 +128,92 @@
         "/assets/projects/lottof/lottof3.jpg",
         "/assets/projects/lottof/lottof4.jpeg",
         "/assets/projects/lottof/lottof5.jpeg"
-      ]
+      ],
+      "order": 13
     },
     {
       "id": "athlete-a",
       "slug": "athlete-a",
       "title": "Athlete A",
       "active": false,
-      "description": "print.",
+      "description": "Book made for a course with Diego Bontognali.",
       "practice": "print",
       "indent": 0,
       "folder": "assets/projects/athleteA",
       "images": [
-        "/assets/projects/athleteA/athleteA2.jpg",
-        "/assets/projects/athleteA/athleteA3.jpg",
-        "/assets/projects/athleteA/athleteA4.jpg",
         "/assets/projects/athleteA/athleteA5.jpg",
-        "/assets/projects/athleteA/athleteA6.jpg"
-      ]
+        "/assets/projects/athleteA/athleteA4.jpg",
+        "/assets/projects/athleteA/athleteA3.jpg",
+        "/assets/projects/athleteA/athleteA6.jpg",
+        "/assets/projects/athleteA/athleteA2.jpg"
+      ],
+      "order": 14
     },
     {
       "id": "fall-workshop",
       "slug": "fall-workshop",
       "title": "Fall Workshop",
-      "order": 3,
-      "description": "An animated poster layout for the ECAL Fall Workshop 2024. Made with Arnaud Wenger.",
+      "order": 8,
+      "description": "An animated poster for ECAL Fall Workshop 2024. \nMade with Arnaud Wenger.",
       "practice": "motion",
       "indent": 2,
       "folder": "assets/projects/fallworkshop",
       "images": [
         "/assets/projects/fallworkshop/main23.jpg",
-        "/assets/projects/fallworkshop/fallworkshop7.jpg",
-        "/assets/projects/fallworkshop/fallworkshopvertical.mp4"
+        "/assets/projects/fallworkshop/fallworkshopvertical.mp4",
+        "/assets/projects/fallworkshop/fallworkshop7.jpg"
       ]
     },
     {
       "id": "the-last-parcel",
       "slug": "the-last-parcel",
       "title": "The Lasting Parcel",
-      "order": 4,
-      "description": "An interactive map showing past and future newsletters of the SDG environment objectives.",
+      "order": 9,
+      "description": "An interactive map for the SDGs. \nMade with Livia Schmid, Amélie Bertholet, Maude Bally.",
       "practice": "web",
       "indent": 1,
       "folder": "assets/projects/fermented",
       "images": [
         "/assets/projects/fermented/mockupfermented1.jpeg",
-        "/assets/projects/fermented/fermentedweb6.mp4",
-        "/assets/projects/fermented/mockupfermented2.jpeg",
-        "/assets/projects/fermented/fermentedweb3.png",
-        "/assets/projects/fermented/fermentedweb5.png"
-      ]
+        "/assets/projects/fermented/mockupfermented2.jpeg"
+      ],
+      "active": true
     },
     {
       "id": "modular",
       "slug": "modular",
       "title": "Modular",
-      "active": false,
-      "description": "motion, identity.",
+      "active": true,
+      "description": "Motion Identity for Spotify playlists.",
       "practice": "motion",
       "indent": 1,
       "folder": "assets/projects/modular",
       "images": [
-        "/assets/projects/modular/modular1.png",
+        "/assets/projects/modular/modular5.mp4",
         "/assets/projects/modular/modular2.mp4",
         "/assets/projects/modular/modular3.mp4",
-        "/assets/projects/modular/modular4.mp4",
-        "/assets/projects/modular/modular5.mp4"
-      ]
+        "/assets/projects/modular/modular1.png",
+        "/assets/projects/modular/modular4.mp4"
+      ],
+      "order": 6
     },
     {
       "id": "pepite",
       "slug": "pepite",
       "title": "Pépite",
-      "order": 2,
-      "description": "A landing page for the website of 'Pépite', a secondhand shop. Booklet made for the shop's opening.",
+      "order": 4,
+      "description": "A landing page for the website of Pépite, a secondhand shop. Booklet made for the shop's opening.",
       "practice": "web",
       "indent": 2,
       "folder": "assets/projects/pepite",
       "images": [
-        "/assets/projects/pepite/pepite3-topaz.jpeg",
         "/assets/projects/pepite/pepite5.mp4",
         "/assets/projects/pepite/pepite8.jpg",
+        "/assets/projects/pepite/pepite3-topaz.jpeg",
         "/assets/projects/pepite/pepite9.jpg",
         "/assets/projects/pepite/pepite10.jpg"
-      ]
+      ],
+      "active": false
     },
     {
       "id": "pink-panther",
@@ -231,14 +230,15 @@
         "/assets/projects/pinkpanther/pinkpanther13.jpg",
         "/assets/projects/pinkpanther/pinkpanther16.jpg",
         "/assets/projects/pinkpanther/pinkpanther17.jpg"
-      ]
+      ],
+      "order": 15
     },
     {
       "id": "thesis-draft",
       "slug": "thesis-draft",
       "title": "Webbed Gardens",
       "active": false,
-      "order": 7,
+      "order": 11,
       "description": "A draft of my Master Thesis on Digital Gardening.",
       "practice": "web",
       "indent": 1,
@@ -250,8 +250,8 @@
       "id": "seaside",
       "slug": "seaside",
       "title": "Seaside",
-      "order": 5,
-      "description": "A 3D videoclip for the artist Melodiesinfonie and their music 'Seaside'. Made with Livia Schmid.",
+      "order": 7,
+      "description": "A 3D VR-sculpted videoclip for the artist Melodiesinfonie. \nMade with Livia Schmid.",
       "practice": "motion",
       "indent": 2,
       "folder": "assets/projects/seaside",
@@ -277,7 +277,36 @@
         "/assets/projects/silversteel/silversteel8.jpg",
         "/assets/projects/silversteel/silversteel10.jpg",
         "/assets/projects/silversteel/silversteel11.jpg"
+      ],
+      "order": 16
+    },
+    {
+      "id": "variance",
+      "slug": "variance",
+      "title": "Variance",
+      "active": true,
+      "order": 2,
+      "description": "Modernisation of UNIL Variance website.",
+      "practice": "web",
+      "indent": 0,
+      "folder": "assets/projects/variance",
+      "images": [
+        "/assets/projects/variance/CleanShot-2026-11-20-at-13.32.11-2x.png",
+        "/assets/projects/variance/Variance_Marchea-Suivre_reduce.mp4",
+        "/assets/projects/variance/CleanShot-2026-11-20-at-13.32.03-2x.png"
       ]
+    },
+    {
+      "id": "celience",
+      "slug": "celience",
+      "title": "Celience",
+      "active": true,
+      "order": 3,
+      "description": "Interface design for Celience. ",
+      "practice": "web",
+      "indent": 0,
+      "folder": "assets/projects/celience",
+      "images": []
     }
   ]
 }
