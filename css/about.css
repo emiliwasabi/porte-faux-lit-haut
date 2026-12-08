@@ -70,7 +70,8 @@ body[data-page="3"] .about-host--above {
 }
 
 .about-colophon {
-  margin-top: clamp(2rem, 5vh, 3.25rem);
+  --about-section-gap: clamp(2rem, 5vh, 3.25rem);
+  margin-top: var(--about-section-gap);
   text-align: left;
   text-wrap: wrap;
   font-size: var(--about-colophon-size);
@@ -219,4 +220,9 @@ body[data-page="3"] .about-layout {
 
 .about-contact a:hover {
   border-bottom-color: var(--ink);
+}
+
+/* Contact: same space above as between the intro and Education */
+.about-contact__title {
+  margin-top: var(--about-section-gap);
 }
