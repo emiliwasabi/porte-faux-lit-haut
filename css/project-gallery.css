@@ -370,3 +370,12 @@ body[data-page="3"] .project-description {
     animation: none;
   }
 }
+
+/* Snap from image to image while scrolling */
+.layer-scroll--left {
+  scroll-snap-type: y mandatory;
+}
+
+.project-gallery__item {
+  scroll-snap-align: start;
+}

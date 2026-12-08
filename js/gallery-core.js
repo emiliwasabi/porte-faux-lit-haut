@@ -32,8 +32,8 @@
       if (!project) return { title: '', description: '' };
       if (project.slug === 'thesis-draft') {
         return {
-          title: 'webbed gardens',
-          description: 'please see this written work on a desktop',
+          title: 'Webbed Gardens',
+          description: 'Please see this written work on a desktop',
         };
       }
       return {

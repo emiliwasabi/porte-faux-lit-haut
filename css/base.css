@@ -1,3 +1,9 @@
+@property --col-w {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 300px;
+}
+
 @font-face {
   font-family: "IS Plasma Regular";
   src: url("../assets/fonts/ISPlasma-Regular.otf") format("opentype");
@@ -39,6 +45,9 @@ body {
   --header-line: calc(var(--text-size) * 1.25);
   --header-gap: calc(var(--text-size) * 2.5);
   --index-top: calc(var(--rail-pad) + var(--header-line) + var(--header-gap));
+  /* right column: index width, half the screen on About */
+  --col-w: var(--index-w);
+  transition: --col-w var(--motion-soft);
   --rail-pad: clamp(10px, 1.2vw, 18px);
   --rail-width: calc(var(--gutter-width) + var(--rail-pad) * 2);
   --ink: #543f3f;
@@ -75,6 +84,10 @@ body {
   display: none;
   width: 0;
   height: 0;
+}
+
+body[data-page="3"] {
+  --col-w: 50vw;
 }
 
 @media (prefers-reduced-motion: reduce) {

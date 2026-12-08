@@ -68,3 +68,25 @@ h1 {
   vertical-align: baseline;
   transition: transform var(--motion-soft);
 }
+
+/* Cover <-> index transition */
+.transition-about {
+  font-size: var(--text-size);
+  line-height: 1.25;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+body.is-arriving .site-header,
+body.is-leaving .top-content {
+  visibility: hidden;
+}
+
+.index-host--above {
+  transition: opacity var(--motion-soft);
+}
+
+body.is-arriving .index-host--above {
+  opacity: 0;
+  transition: none;
+}

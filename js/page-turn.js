@@ -48,7 +48,8 @@ function layout() {
 
 function goHome() {
   document.dispatchEvent(new CustomEvent("indexreset"));
-  setPage(1);
+  if (page !== 1 && window.indexToCover) window.indexToCover(() => setPage(1));
+  else setPage(1);
 }
 
 function setPage(n) {
@@ -102,7 +103,10 @@ document.addEventListener("click", (e) => {
     return;
   }
   if (t.closest("a.index-entry") || t.closest(".gutter-contacts a")) return;
-  if (page === 1) setPage(2);
+  if (page === 1) {
+    if (window.coverToIndex) window.coverToIndex(() => setPage(2));
+    else setPage(2);
+  }
 });
 
 setPage(1);

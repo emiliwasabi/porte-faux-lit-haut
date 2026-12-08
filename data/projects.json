@@ -3,33 +3,33 @@
     {
       "id": "web",
       "letter": "A",
-      "label": "web",
+      "label": "Web",
       "style": "filled"
     },
     {
       "id": "print",
       "letter": "B",
-      "label": "print",
+      "label": "Print",
       "style": "filled"
     },
     {
       "id": "type",
       "letter": "C",
-      "label": "type",
+      "label": "Type",
       "style": "filled"
     },
     {
       "id": "motion",
       "letter": "D",
-      "label": "motion",
+      "label": "Motion",
       "style": "filled"
     }
   ],
   "indexLegend": [
-    { "letter": "A", "text": "web" },
-    { "letter": "B", "text": "print" },
-    { "letter": "C", "text": "type" },
-    { "letter": "D", "text": "motion" }
+    { "letter": "A", "text": "Web" },
+    { "letter": "B", "text": "Print" },
+    { "letter": "C", "text": "Type" },
+    { "letter": "D", "text": "Motion" }
   ],
   "projects": [
     {

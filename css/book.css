@@ -155,7 +155,7 @@ body[data-page="3"] .spread-under .index-host--under {
   z-index: 3;
   display: grid;
   /* gallery | index (fixed width, touching the right edge) */
-  grid-template-columns: minmax(0, 1fr) var(--index-w);
+  grid-template-columns: minmax(0, 1fr) var(--col-w);
   width: 100vw;
   height: 100vh;
 }

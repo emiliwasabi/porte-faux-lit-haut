@@ -173,7 +173,7 @@ body[data-page="3"] .index-legend-host {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  width: calc(var(--index-w) - var(--rail-pad));
+  width: calc(var(--col-w) - var(--rail-pad));
   font-size: var(--text-size);
   line-height: 1.25;
 }
