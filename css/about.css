@@ -82,6 +82,7 @@ body[data-page="3"] .about-host--above {
 .about-colophon__title {
   margin: 0 0 clamp(0.75rem, 1.8vh, 1rem);
   font: inherit;
+  font-style: italic;
   font-weight: 500;
   line-height: 1.2;
 }
@@ -178,3 +179,19 @@ body[data-page="3"] .about-host--above {
   font-weight: 500;
 }
 
+
+/* About text fades in once its column has (almost) opened */
+body[data-page="3"] .about-layout {
+  animation: about-in 0.5s ease 0.75s both;
+}
+
+@keyframes about-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="3"] .about-layout {
+    animation: none;
+  }
+}

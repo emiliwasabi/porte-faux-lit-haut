@@ -47,7 +47,8 @@ body {
   --index-top: calc(var(--rail-pad) + var(--header-line) + var(--header-gap));
   /* right column: index width, half the screen on About */
   --col-w: var(--index-w);
-  transition: --col-w var(--motion-soft);
+  --about-motion: 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: --col-w var(--about-motion);
   --rail-pad: clamp(10px, 1.2vw, 18px);
   --rail-width: calc(var(--gutter-width) + var(--rail-pad) * 2);
   --ink: #543f3f;
