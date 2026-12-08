@@ -231,6 +231,17 @@ dialog pre { white-space: pre-wrap; font: 13px/1.4 ui-monospace, monospace; back
     vis.addEventListener("change", () => { p.active = vis.checked; setDirty(true); renderList(); });
     host.append(field("Visible on the site", vis));
 
+    const crop = document.createElement("input");
+    crop.type = "checkbox";
+    crop.id = "f-crop";
+    crop.checked = p.cropImages !== false;
+    crop.addEventListener("change", () => {
+      if (crop.checked) delete p.cropImages;
+      else p.cropImages = false;
+      setDirty(true);
+    });
+    host.append(field("Crop images to fill the screen", crop, "Untick to show every image whole, at the column width."));
+
     host.append(renderMedia(p));
 
     const del = document.createElement("button");

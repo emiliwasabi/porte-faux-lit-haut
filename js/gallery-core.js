@@ -216,17 +216,6 @@
       return { top: filled.slice(0, GUTTER_TOP), bottom: filled.slice(GUTTER_TOP) };
     }
 
-    // Gallery media stay transparent until their real file has loaded
-    function revealWhenLoaded(el, eventName) {
-      const done = () => {
-        const src = el.currentSrc || el.src || '';
-        if (!src || src.startsWith('data:')) return; // lazy placeholder
-        el.classList.add('is-loaded');
-        el.removeEventListener(eventName, done);
-      };
-      el.addEventListener(eventName, done);
-    }
-
     function appendMedia(fig, project, filename, className, { eager, high, sizes }) {
       const url = window.projectImageSrc(project, filename);
       if (window.isVideoMedia(filename)) {
@@ -235,16 +224,12 @@
         video.setAttribute('aria-hidden', 'true');
         window.assignProjectMedia(video, url, { eager, high });
         fig.append(video);
-        if (className === 'project-gallery__media') {
-          addSoundToggle(fig, video);
-          revealWhenLoaded(video, 'loadeddata');
-        }
+        if (className === 'project-gallery__media') addSoundToggle(fig, video);
         return;
       }
       const img = document.createElement('img');
       img.className = className;
       img.alt = '';
-      if (className === 'project-gallery__media') revealWhenLoaded(img, 'load');
       window.assignProjectMedia(img, url, { eager, high, sizes });
       fig.append(img);
     }
@@ -382,12 +367,18 @@
         return;
       }
 
-      // Smooth change: the current gallery fades out, then the new one fades in
+      // Push transition: the current gallery slides out while the new one slides in
       const token = ++galleryToken;
+      galleryHost.querySelectorAll('.project-gallery.is-leaving').forEach((el) => el.remove());
+      const old = galleryHost.querySelector('.project-gallery');
+      const oldScroll = leftScroll ? leftScroll.scrollTop : 0;
       const build = () => {
         if (token !== galleryToken) return;
         const wrap = document.createElement('div');
         wrap.className = 'project-gallery';
+        wrap.dataset.slug = project.slug;
+        // per project: crop to the screen height (default) or show whole images
+        wrap.classList.toggle('project-gallery--whole', project.cropImages === false);
         project.images.forEach((filename, i) => {
           const fig = document.createElement('figure');
           fig.className = 'project-gallery__item';
@@ -399,7 +390,12 @@
           });
           wrap.append(fig);
         });
-        galleryHost.replaceChildren(wrap);
+        if (old && !reducedMotion) {
+          slideBetween(old, wrap, oldScroll, pushDirection(old.dataset.slug, project.slug));
+        } else {
+          galleryHost.replaceChildren(wrap);
+          if (!old && !reducedMotion) slideIn(wrap);
+        }
         galleryHost.hidden = false;
         window.preloadProjectImages(project, 2);
         leftScroll && (leftScroll.scrollTop = 0);
@@ -433,13 +429,35 @@
         galleryHost.querySelectorAll('.project-gallery__item').forEach((el) => galleryObserver.observe(el));
         document.dispatchEvent(new CustomEvent('galleryimageactive', { detail: { index: 0 } }));
       };
-      const old = galleryHost.querySelector('.project-gallery');
-      if (old && !reducedMotion) {
-        old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-in', fill: 'forwards' })
-          .finished.then(build, build);
-      } else {
-        build();
-      }
+      build();
+    }
+
+    const PUSH = { duration: 750, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' };
+
+    // 1 = the new project is lower in the index (content moves up), -1 = higher
+    function pushDirection(fromSlug, toSlug) {
+      const list = projects
+        .filter((p) => p.active !== false)
+        .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity))
+        .map((p) => p.slug);
+      return list.indexOf(toSlug) >= list.indexOf(fromSlug) ? 1 : -1;
+    }
+
+    function slideIn(wrap) {
+      wrap.animate([{ transform: 'translateY(100vh)' }, { transform: 'translateY(0)' }], PUSH);
+    }
+
+    function slideBetween(old, wrap, oldScroll, dir) {
+      // keep the old gallery exactly where it was on screen, then push it away
+      old.classList.add('is-leaving');
+      Object.assign(old.style, { position: 'absolute', left: '0', right: '0', top: `${-oldScroll}px` });
+      galleryHost.append(wrap);
+      const out = old.animate(
+        [{ transform: 'translateY(0)' }, { transform: `translateY(${-dir * 100}vh)` }],
+        PUSH,
+      );
+      wrap.animate([{ transform: `translateY(${dir * 100}vh)` }, { transform: 'translateY(0)' }], PUSH);
+      out.finished.then(() => old.remove(), () => old.remove());
     }
 
     function syncProjectState() {

@@ -408,32 +408,16 @@ body[data-page="3"] .project-description {
   display: none;
 }
 
-/* Smooth appearance: the gallery fades in, each image once it has loaded */
-.project-gallery {
-  animation: gallery-in 0.6s ease both;
+/* Projects set to show whole images (not cropped to the screen) */
+.project-gallery--whole .project-gallery__item {
+  height: auto;
 }
 
-@keyframes gallery-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.project-gallery--whole .project-gallery__media {
+  height: auto;
+  object-fit: initial;
 }
 
-.project-gallery__media {
-  opacity: 0;
-  transition: opacity 0.7s ease;
-}
-
-.project-gallery__media.is-loaded {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .project-gallery {
-    animation: none;
-  }
-
-  .project-gallery__media {
-    opacity: 1;
-    transition: none;
-  }
+.project-gallery-host {
+  position: relative;
 }
