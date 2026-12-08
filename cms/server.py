@@ -108,6 +108,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
+        self.send_header("Accept-Ranges", "bytes")
         super().end_headers()
 
     def send_json(self, obj, status=200):
@@ -131,7 +132,50 @@ class Handler(SimpleHTTPRequestHandler):
         elif path == "/api/changes":
             code, out = git("status", "--porcelain", "--", "data", "assets")
             return self.send_json({"changes": out.splitlines() if code == 0 else []})
+        elif self.headers.get("Range"):
+            return self.send_range()
         return super().do_GET()
+
+    def send_range(self):
+        """Partial content (HTTP 206): browsers need it to play and seek videos."""
+        fs_path = self.translate_path(self.path)
+        if not os.path.isfile(fs_path):
+            return super().do_GET()
+        size = os.path.getsize(fs_path)
+        m = re.match(r"bytes=(\d*)-(\d*)$", self.headers.get("Range", "").strip())
+        if not m or (not m.group(1) and not m.group(2)):
+            return super().do_GET()
+        if m.group(1):
+            start = int(m.group(1))
+            end = int(m.group(2)) if m.group(2) else size - 1
+        else:  # suffix range: last N bytes
+            start = max(0, size - int(m.group(2)))
+            end = size - 1
+        end = min(end, size - 1)
+        if start > end or start >= size:
+            self.send_response(416)
+            self.send_header("Content-Range", f"bytes */{size}")
+            self.end_headers()
+            return
+        length = end - start + 1
+        self.send_response(206)
+        self.send_header("Content-Type", self.guess_type(fs_path))
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+        self.send_header("Content-Length", str(length))
+        self.end_headers()
+        with open(fs_path, "rb") as f:
+            f.seek(start)
+            remaining = length
+            while remaining > 0:
+                chunk = f.read(min(1 << 16, remaining))
+                if not chunk:
+                    break
+                try:
+                    self.wfile.write(chunk)
+                except (BrokenPipeError, ConnectionResetError):
+                    break
+                remaining -= len(chunk)
 
     def do_POST(self):
         url = urlparse(self.path)

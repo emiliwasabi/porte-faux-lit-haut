@@ -218,9 +218,12 @@
 
     function appendMedia(fig, project, filename, className, { eager, high, sizes }) {
       const url = window.projectImageSrc(project, filename);
+      // crop point chosen in the CMS ("x% y%"), centre by default
+      const focus = className === 'project-gallery__media' ? project.focus?.[filename] : null;
       if (window.isVideoMedia(filename)) {
         const video = document.createElement('video');
         video.className = className;
+        if (focus) video.style.objectPosition = focus;
         video.setAttribute('aria-hidden', 'true');
         window.assignProjectMedia(video, url, { eager, high });
         fig.append(video);
@@ -230,6 +233,7 @@
       const img = document.createElement('img');
       img.className = className;
       img.alt = '';
+      if (focus) img.style.objectPosition = focus;
       window.assignProjectMedia(img, url, { eager, high, sizes });
       fig.append(img);
     }
@@ -281,6 +285,7 @@
         }
       };
       video.addEventListener('timeupdate', detect);
+      video.addEventListener('loadedmetadata', detect);
       fig.append(button);
     }
 
