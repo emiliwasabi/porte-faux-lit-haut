@@ -222,6 +222,7 @@
         video.setAttribute('aria-hidden', 'true');
         window.assignProjectMedia(video, url, { eager, high });
         fig.append(video);
+        if (className === 'project-gallery__media') addSoundToggle(fig, video);
         return;
       }
       const img = document.createElement('img');
@@ -229,6 +230,56 @@
       img.alt = '';
       window.assignProjectMedia(img, url, { eager, high, sizes });
       fig.append(img);
+    }
+
+    // Videos start muted (browsers block autoplay with sound).
+    // Those that have an audio track get a "Sound on" toggle; clicking the video works too.
+    function videoHasAudio(v) {
+      return Boolean(
+        v.mozHasAudio ||
+        v.webkitAudioDecodedByteCount > 0 ||
+        (v.audioTracks && v.audioTracks.length > 0),
+      );
+    }
+
+    function muteOthers(except) {
+      document.querySelectorAll('.project-gallery video').forEach((v) => {
+        if (v === except) return;
+        v.muted = true;
+        v.closest('figure')?.querySelector('.sound-toggle')?.replaceChildren('Sound on');
+      });
+    }
+
+    function addSoundToggle(fig, video) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'sound-toggle';
+      button.textContent = 'Sound on';
+      button.hidden = true;
+      const toggle = (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (button.hidden) return;
+        video.muted = !video.muted;
+        if (!video.muted) {
+          muteOthers(video);
+          video.play().catch(() => {});
+        }
+        button.textContent = video.muted ? 'Sound on' : 'Sound off';
+      };
+      button.addEventListener('click', toggle);
+      video.addEventListener('click', toggle);
+      const detect = () => {
+        if (videoHasAudio(video)) {
+          button.hidden = false;
+          fig.classList.add('has-sound');
+          video.removeEventListener('timeupdate', detect);
+        } else if (video.currentTime > 2) {
+          video.removeEventListener('timeupdate', detect);
+        }
+      };
+      video.addEventListener('timeupdate', detect);
+      fig.append(button);
     }
 
     function gutterFigure(item, eager) {
@@ -282,6 +333,7 @@
 
     function renderGallery(slug) {
       if (!galleryHost) return;
+      muteOthers(null);
       if (!slug) {
         activeSlug = null;
         galleryHost.hidden = true;
@@ -417,6 +469,9 @@
     });
     document.addEventListener('galleryimageactive', (e) => {
       if (activeSlug && Number.isFinite(e.detail?.index)) setGutterHighlight(e.detail.index);
+      // scrolling away from a video with sound mutes it
+      const current = galleryHost?.querySelector(`.project-gallery__item[data-image-index="${e.detail?.index}"] video`);
+      muteOthers(current);
     });
     document.addEventListener('indexreset', resetIndex);
     mobileReturn?.addEventListener('click', (e) => {

@@ -24,11 +24,17 @@ body[data-page="2"][data-project="thesis-draft"] .project-text {
   width: 100%;
 }
 
+.project-gallery__item {
+  /* one image per screen: each fills the full height of the viewport */
+  position: relative;
+  height: 100vh;
+}
+
 .project-gallery__media {
   display: block;
-  /* every image the same width, flush against the index */
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   vertical-align: middle;
   content-visibility: auto;
 }
@@ -40,6 +46,7 @@ body[data-page="2"][data-project="thesis-draft"] .project-text {
   color: var(--ink);
   font-family: "IS Plasma Regular", sans-serif;
   font-size: var(--text-size);
+  font-style: italic;
   font-weight: 400;
   line-height: 1.25;
   text-align: left;
@@ -372,4 +379,31 @@ body[data-page="3"] .project-description {
 
 .project-gallery__item {
   scroll-snap-align: start;
+}
+
+/* Sound toggle on videos that have an audio track */
+.has-sound .project-gallery__media {
+  cursor: pointer;
+}
+
+.sound-toggle {
+  position: absolute;
+  left: var(--rail-pad);
+  bottom: var(--rail-pad);
+  padding: 2px 6px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-size);
+  cursor: pointer;
+}
+
+.sound-toggle:hover {
+  border-bottom-color: var(--ink);
+}
+
+.sound-toggle[hidden] {
+  display: none;
 }
