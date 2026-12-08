@@ -29,10 +29,10 @@ body {
 }
 
 body {
-  /* colours: near-black warm brown background, white text */
-  --paper: #332525;
-  --paper-solid: #332525;
-  --paper-under: #332525;
+  /* colours: black background, white text */
+  --paper: #000000;
+  --paper-solid: #000000;
+  --paper-under: #000000;
   --ghost-opacity: 0.55;
   --veil-opacity: 0.1;
   --cover-column-opacity: 0.06;
