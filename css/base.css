@@ -23,9 +23,9 @@ body {
 }
 
 body {
-  --paper: rgba(252, 252, 250, 0.94);
-  --paper-solid: #fcfcfa;
-  --paper-under: #ebe6dc;
+  --paper: #ffffff;
+  --paper-solid: #ffffff;
+  --paper-under: #ffffff;
   --ghost-opacity: 0.55;
   --veil-opacity: 0.1;
   --ink: #543f3f;

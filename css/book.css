@@ -77,6 +77,15 @@ body[data-page="3"] .book-layer--spread {
   background: var(--paper);
 }
 
+/* Cover: only the title and the central image column stay visible */
+.cover-under .index-host--cover {
+  display: none;
+}
+
+.book-layer--cover .cover-under {
+  z-index: 3;
+}
+
 .book-layer--spread .spread-under {
   position: absolute;
   inset: 0;
@@ -126,24 +135,6 @@ body[data-page="3"] .spread-under .index-host--under {
     var(--index-pad-right);
   transform: scaleX(-1);
   transform-origin: center center;
-}
-
-.book-surface::before,
-.book-surface::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.book-surface::before {
-  background: repeating-linear-gradient(
-    0deg,
-    rgba(0, 0, 0, 0.012) 0px,
-    rgba(0, 0, 0, 0.012) 1px,
-    transparent 1px,
-    transparent 4px
-  );
 }
 
 .book-surface--cover::after {
