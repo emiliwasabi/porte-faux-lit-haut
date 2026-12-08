@@ -75,8 +75,7 @@
         "/assets/projects/kunstmuseum/km1.jpg",
         "/assets/projects/kunstmuseum/km7.mp4",
         "/assets/projects/kunstmuseum/km2.jpg",
-        "/assets/projects/kunstmuseum/km3.jpg",
-        "/assets/projects/kunstmuseum/km4.jpg"
+        "/assets/projects/kunstmuseum/km3.jpg"
       ]
     },
     {
@@ -107,9 +106,8 @@
       "folder": "assets/projects/librarynth",
       "images": [
         "/assets/projects/librarynth/librarynth5.jpeg",
-        "/assets/projects/librarynth/librarynth4.png",
         "/assets/projects/librarynth/librarynth7.mp4",
-        "/assets/projects/librarynth/librarynth1.jpeg",
+        "/assets/projects/librarynth/librarynth4.png",
         "/assets/projects/librarynth/librarynth6.mp4"
       ]
     },
@@ -256,10 +254,9 @@
       "indent": 2,
       "folder": "assets/projects/seaside",
       "images": [
-        "/assets/projects/seaside/seaside1.png",
+        "/assets/projects/seaside/seasidesneakpik6.mp4",
         "/assets/projects/seaside/seasidesneakpik4.mp4",
-        "/assets/projects/seaside/seasidesneakpik5.mp4",
-        "/assets/projects/seaside/seasidesneakpik6.mp4"
+        "/assets/projects/seaside/seasidesneakpik5.mp4"
       ]
     },
     {
@@ -308,9 +305,9 @@
       "folder": "assets/projects/celience",
       "images": [
         "/assets/projects/celience/Composition-1_2.mp4",
-        "/assets/projects/celience/IMG_8317.jpg",
-        "/assets/projects/celience/Composition-1_3.mp4",
         "/assets/projects/celience/f2ec6d9a-182e-4818-9879-e841ce86ca07.jpg",
+        "/assets/projects/celience/Composition-1_3.mp4",
+        "/assets/projects/celience/IMG_8317.jpg",
         "/assets/projects/celience/Composition-1_4.mp4"
       ]
     }
