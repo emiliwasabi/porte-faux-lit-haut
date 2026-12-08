@@ -5,10 +5,10 @@
   --index-pad-right-active: calc(var(--jaquette-peek) + clamp(0.75rem, 1.5vw, 1.25rem));
 }
 
+/* About sits in the index column, under the header */
 body[data-page="3"] .about-host--above {
   pointer-events: auto;
-  padding: var(--index-pad-top) max(var(--index-pad-right), var(--index-pad-right-active))
-    var(--index-pad-bottom) var(--index-pad-left);
+  padding: var(--index-top) var(--rail-pad) var(--index-pad-bottom) 0;
 }
 
 .about-sheet {
@@ -21,15 +21,15 @@ body[data-page="3"] .about-host--above {
 .about-layout {
   width: 100%;
   max-width: 100%;
-  margin: 0 auto;
+  margin: 0;
   padding: 0 0 clamp(3rem, 8vh, 6rem);
-  text-align: center;
+  text-align: left;
   font-family: "IS Plasma Regular", sans-serif;
-  font-size: var(--index-flow-size);
+  font-size: var(--text-size);
   font-weight: 500;
-  line-height: 1.18;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-wrap: pretty;
 }
 
 .about-list {
@@ -97,8 +97,8 @@ body[data-page="3"] .about-host--above {
 
 .about-education__entry {
   display: grid;
-  grid-template-columns: minmax(2.8rem, 12%) minmax(0, 1fr) minmax(3rem, auto);
-  gap: clamp(0.65rem, 1.6vw, 1.25rem);
+  grid-template-columns: 3.2em minmax(0, 1fr) auto;
+  gap: 0.6em;
   align-items: baseline;
 }
 

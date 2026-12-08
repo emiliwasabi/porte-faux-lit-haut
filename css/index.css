@@ -14,7 +14,7 @@ body[data-page="1"] .index-host--cover {
 }
 
 .index-host--above {
-  padding-top: var(--rail-pad);
+  padding-top: var(--index-top);
   padding-left: 0;
   padding-right: var(--rail-pad);
 }
@@ -162,4 +162,33 @@ body[data-page="3"] .index-legend-host {
   font-size: 1em;
   vertical-align: baseline;
   letter-spacing: 0.06em;
+}
+
+/* Header above the index: name left, about right */
+.site-header {
+  position: fixed;
+  top: var(--rail-pad);
+  right: var(--rail-pad);
+  z-index: 16;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  width: calc(var(--index-w) - var(--rail-pad));
+  font-size: var(--text-size);
+  line-height: 1.25;
+}
+
+body[data-page="1"] .site-header {
+  display: none;
+}
+
+.site-header a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.site-header a:hover,
+body[data-page="3"] .site-header__about {
+  border-bottom-color: var(--ink);
 }

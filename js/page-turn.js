@@ -80,6 +80,17 @@ document.addEventListener("click", (e) => {
     }
     return;
   }
+  if (t.closest(".site-header__home")) {
+    e.preventDefault();
+    goHome();
+    return;
+  }
+  if (t.closest(".site-header__about")) {
+    e.preventDefault();
+    document.dispatchEvent(new CustomEvent("indexreset"));
+    setPage(page === 3 ? 2 : 3);
+    return;
+  }
   if (t.closest(".gutter-contacts .about-link")) {
     e.preventDefault();
     document.dispatchEvent(new CustomEvent("indexreset"));

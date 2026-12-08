@@ -35,6 +35,10 @@ body {
   /* index column width and the gap between images and index */
   --index-w: clamp(240px, 21vw, 340px);
   --index-gap: clamp(8px, 0.8vw, 14px);
+  /* header above the index: one line, then a gap */
+  --header-line: calc(var(--text-size) * 1.25);
+  --header-gap: calc(var(--text-size) * 2.5);
+  --index-top: calc(var(--rail-pad) + var(--header-line) + var(--header-gap));
   --rail-pad: clamp(10px, 1.2vw, 18px);
   --rail-width: calc(var(--gutter-width) + var(--rail-pad) * 2);
   --ink: #543f3f;
