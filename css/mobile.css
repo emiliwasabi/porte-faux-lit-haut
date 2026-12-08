@@ -15,7 +15,7 @@
   }
 
   body {
-    background: var(--paper-under, #d7c2b3);
+    background: var(--paper);
   }
 
   .book-page,
@@ -32,33 +32,45 @@
 
   .mobile-locked-message {
     display: grid;
-    place-items: center;
+    place-items: center start;
     position: fixed;
     inset: 0;
     z-index: 9999;
     padding: clamp(1.5rem, 7vw, 3rem);
     box-sizing: border-box;
-    background: rgba(215, 194, 179, 0.94);
-    pointer-events: none;
+    background: var(--paper);
+    color: var(--ink);
   }
 
   .mobile-locked-message__inner {
-    max-width: min(30rem, 82vw);
-    text-align: center;
+    max-width: min(26rem, 86vw);
+    text-align: left;
+    font-family: "IS Plasma Regular", sans-serif;
+    font-size: var(--text-size);
+    line-height: 1.3;
+  }
+
+  .mobile-locked-message__inner p {
+    margin: 0;
   }
 
   .mobile-locked-message__text {
-    margin: 0;
-    color: rgba(17, 17, 17, 0.95);
-    font-family: "IS Plasma Regular", "Georgia", serif;
-    font-size: clamp(1.1rem, 4vw, 1.9rem);
-    line-height: 1.35;
-    letter-spacing: 0.02em;
-    text-transform: lowercase;
+    margin-top: 2.5em !important;
+    font-style: italic;
   }
 
-  .mobile-locked-message__text span {
-    display: block;
+  .mobile-locked-message__contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35em;
+    margin-top: 2.5em !important;
+  }
+
+  .mobile-locked-message__contact a {
+    align-self: flex-start;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink);
   }
 }
 
