@@ -24,6 +24,8 @@
     let projects = [];
     let activeSlug = null;
     let galleryObserver = null;
+    let galleryToken = 0;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let lightboxIndex = 0;
     const mobileMediaQuery = window.matchMedia('(max-width: 700px)');
 
@@ -214,6 +216,17 @@
       return { top: filled.slice(0, GUTTER_TOP), bottom: filled.slice(GUTTER_TOP) };
     }
 
+    // Gallery media stay transparent until their real file has loaded
+    function revealWhenLoaded(el, eventName) {
+      const done = () => {
+        const src = el.currentSrc || el.src || '';
+        if (!src || src.startsWith('data:')) return; // lazy placeholder
+        el.classList.add('is-loaded');
+        el.removeEventListener(eventName, done);
+      };
+      el.addEventListener(eventName, done);
+    }
+
     function appendMedia(fig, project, filename, className, { eager, high, sizes }) {
       const url = window.projectImageSrc(project, filename);
       if (window.isVideoMedia(filename)) {
@@ -222,12 +235,16 @@
         video.setAttribute('aria-hidden', 'true');
         window.assignProjectMedia(video, url, { eager, high });
         fig.append(video);
-        if (className === 'project-gallery__media') addSoundToggle(fig, video);
+        if (className === 'project-gallery__media') {
+          addSoundToggle(fig, video);
+          revealWhenLoaded(video, 'loadeddata');
+        }
         return;
       }
       const img = document.createElement('img');
       img.className = className;
       img.alt = '';
+      if (className === 'project-gallery__media') revealWhenLoaded(img, 'load');
       window.assignProjectMedia(img, url, { eager, high, sizes });
       fig.append(img);
     }
@@ -335,6 +352,7 @@
       if (!galleryHost) return;
       muteOthers(null);
       if (!slug) {
+        galleryToken += 1;
         activeSlug = null;
         galleryHost.hidden = true;
         galleryHost.replaceChildren();
@@ -364,52 +382,64 @@
         return;
       }
 
-      const wrap = document.createElement('div');
-      wrap.className = 'project-gallery';
-      project.images.forEach((filename, i) => {
-        const fig = document.createElement('figure');
-        fig.className = 'project-gallery__item';
-        fig.dataset.imageIndex = String(i);
-        appendMedia(fig, project, filename, 'project-gallery__media', {
-          eager: i === 0,
-          high: i === 0,
-          sizes: '(max-width: 900px) 100vw, 50vw',
+      // Smooth change: the current gallery fades out, then the new one fades in
+      const token = ++galleryToken;
+      const build = () => {
+        if (token !== galleryToken) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'project-gallery';
+        project.images.forEach((filename, i) => {
+          const fig = document.createElement('figure');
+          fig.className = 'project-gallery__item';
+          fig.dataset.imageIndex = String(i);
+          appendMedia(fig, project, filename, 'project-gallery__media', {
+            eager: i === 0,
+            high: i === 0,
+            sizes: '(max-width: 900px) 100vw, 50vw',
+          });
+          wrap.append(fig);
         });
-        wrap.append(fig);
-      });
-      galleryHost.replaceChildren(wrap);
-      galleryHost.hidden = false;
-      window.preloadProjectImages(project, 2);
-      leftScroll && (leftScroll.scrollTop = 0);
+        galleryHost.replaceChildren(wrap);
+        galleryHost.hidden = false;
+        window.preloadProjectImages(project, 2);
+        leftScroll && (leftScroll.scrollTop = 0);
 
-      galleryObserver?.disconnect();
-      if (!leftScroll) return;
-      galleryObserver = new IntersectionObserver(
-        (records) => {
-          let best = null;
-          let bestR = 0;
-          for (const r of records) {
-            if (r.intersectionRatio > bestR) {
-              bestR = r.intersectionRatio;
-              best = r.target;
+        galleryObserver?.disconnect();
+        if (!leftScroll) return;
+        galleryObserver = new IntersectionObserver(
+          (records) => {
+            let best = null;
+            let bestR = 0;
+            for (const r of records) {
+              if (r.intersectionRatio > bestR) {
+                bestR = r.intersectionRatio;
+                best = r.target;
+              }
             }
-          }
-          if (best?.dataset.imageIndex != null && bestR > 0.35) {
-            document.dispatchEvent(
-              new CustomEvent('galleryimageactive', {
-                detail: { index: Number(best.dataset.imageIndex) },
-              }),
-            );
-          }
-        },
-        {
-          root: leftScroll,
-          threshold: [0, 0.35, 0.5, 0.65, 0.8, 1],
-          rootMargin: '-8% 0px -8% 0px',
-        },
-      );
-      galleryHost.querySelectorAll('.project-gallery__item').forEach((el) => galleryObserver.observe(el));
-      document.dispatchEvent(new CustomEvent('galleryimageactive', { detail: { index: 0 } }));
+            if (best?.dataset.imageIndex != null && bestR > 0.35) {
+              document.dispatchEvent(
+                new CustomEvent('galleryimageactive', {
+                  detail: { index: Number(best.dataset.imageIndex) },
+                }),
+              );
+            }
+          },
+          {
+            root: leftScroll,
+            threshold: [0, 0.35, 0.5, 0.65, 0.8, 1],
+            rootMargin: '-8% 0px -8% 0px',
+          },
+        );
+        galleryHost.querySelectorAll('.project-gallery__item').forEach((el) => galleryObserver.observe(el));
+        document.dispatchEvent(new CustomEvent('galleryimageactive', { detail: { index: 0 } }));
+      };
+      const old = galleryHost.querySelector('.project-gallery');
+      if (old && !reducedMotion) {
+        old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-in', fill: 'forwards' })
+          .finished.then(build, build);
+      } else {
+        build();
+      }
     }
 
     function syncProjectState() {

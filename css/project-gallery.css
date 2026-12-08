@@ -407,3 +407,33 @@ body[data-page="3"] .project-description {
 .sound-toggle[hidden] {
   display: none;
 }
+
+/* Smooth appearance: the gallery fades in, each image once it has loaded */
+.project-gallery {
+  animation: gallery-in 0.6s ease both;
+}
+
+@keyframes gallery-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.project-gallery__media {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.project-gallery__media.is-loaded {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-gallery {
+    animation: none;
+  }
+
+  .project-gallery__media {
+    opacity: 1;
+    transition: none;
+  }
+}
