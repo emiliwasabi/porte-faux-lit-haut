@@ -34,12 +34,9 @@ body[data-page="2"][data-project="thesis-draft"] .project-text {
 }
 
 .project-description {
-  /* bottom of the screen, in the index column */
-  position: fixed;
-  right: var(--rail-pad);
-  bottom: var(--rail-pad);
-  width: calc(var(--index-w) - var(--rail-pad));
-  margin: 0;
+  /* under the index, after the same gap as between header and index */
+  margin: var(--header-gap) 0 0;
+  padding-right: var(--rail-pad);
   color: var(--ink);
   font-family: "IS Plasma Regular", sans-serif;
   font-size: var(--text-size);
