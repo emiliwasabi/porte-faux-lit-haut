@@ -29,9 +29,10 @@ body {
 }
 
 body {
-  --paper: #ffffff;
-  --paper-solid: #ffffff;
-  --paper-under: #ffffff;
+  /* colours: near-black warm brown background, white text */
+  --paper: #241b1b;
+  --paper-solid: #241b1b;
+  --paper-under: #241b1b;
   --ghost-opacity: 0.55;
   --veil-opacity: 0.1;
   --cover-column-opacity: 0.06;
@@ -51,7 +52,7 @@ body {
   transition: --col-w var(--about-motion);
   --rail-pad: clamp(10px, 1.2vw, 18px);
   --rail-width: calc(var(--gutter-width) + var(--rail-pad) * 2);
-  --ink: #543f3f;
+  --ink: #ffffff;
   --text-size: clamp(0.98rem, 1vw, 1.06rem);
   --index-size: var(--text-size);
   --index-flow-size: var(--text-size);
