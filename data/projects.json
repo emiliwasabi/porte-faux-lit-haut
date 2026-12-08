@@ -60,7 +60,7 @@
         "/assets/projects/awiar/awiar4.jpg",
         "/assets/projects/awiar/awiar5.jpg"
       ],
-      "order": 5,
+      "order": 6,
       "cropImages": false
     },
     {
@@ -152,7 +152,7 @@
       "id": "fall-workshop",
       "slug": "fall-workshop",
       "title": "Fall Workshop",
-      "order": 8,
+      "order": 9,
       "description": "An animated poster for ECAL Fall Workshop 2024. \nMade with Arnaud Wenger.",
       "practice": "motion",
       "indent": 2,
@@ -167,7 +167,7 @@
       "id": "the-last-parcel",
       "slug": "the-last-parcel",
       "title": "The Lasting Parcel",
-      "order": 9,
+      "order": 7,
       "description": "An interactive map for the SDGs. \nMade with Livia Schmid, Amélie Bertholet, Maude Bally.",
       "practice": "web",
       "indent": 1,
@@ -194,13 +194,13 @@
         "/assets/projects/modular/modular1.png",
         "/assets/projects/modular/modular4.mp4"
       ],
-      "order": 6
+      "order": 2
     },
     {
       "id": "pepite",
       "slug": "pepite",
       "title": "Pépite",
-      "order": 4,
+      "order": 5,
       "description": "A landing page for the website of Pépite, a secondhand shop. Booklet made for the shop's opening.",
       "practice": "web",
       "indent": 2,
@@ -249,7 +249,7 @@
       "id": "seaside",
       "slug": "seaside",
       "title": "Seaside",
-      "order": 7,
+      "order": 8,
       "description": "A 3D VR-sculpted videoclip for the artist Melodiesinfonie. \nMade with Livia Schmid.",
       "practice": "motion",
       "indent": 2,
@@ -283,13 +283,12 @@
       "slug": "variance",
       "title": "Variance",
       "active": true,
-      "order": 2,
+      "order": 3,
       "description": "Modernisation of UNIL Variance website.",
       "practice": "web",
       "indent": 0,
       "folder": "assets/projects/variance",
       "images": [
-        "/assets/projects/variance/CleanShot-2026-11-20-at-13.32.11-2x.png",
         "/assets/projects/variance/Variance_Marchea-Suivre_reduce.mp4",
         "/assets/projects/variance/CleanShot-2026-11-20-at-13.32.03-2x.png"
       ],
@@ -300,7 +299,7 @@
       "slug": "celience",
       "title": "Celience",
       "active": true,
-      "order": 3,
+      "order": 4,
       "description": "Interface design for Celience. ",
       "practice": "web",
       "indent": 0,
